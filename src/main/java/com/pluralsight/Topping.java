@@ -3,14 +3,18 @@ package com.pluralsight;
 import java.math.BigDecimal;
 
 public abstract class Topping {
+    // 1 private field
     private String name;
 
+    // Constructor with 1 parameter
     public Topping(String name) {
         this.name = name;
     }
 
+    // Getter
     public String getName() {return name;}
 
+    // Setter
     public Topping setName(String name) {
         this.name = name;
         return this;
