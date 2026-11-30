@@ -31,9 +31,10 @@ public class UserInterface {
             try {
                 System.out.println("1) New Order\n0) Exit");
 
-                switch (scanner.nextInt()) {
-                    case 1 -> displayOrderScreen();
-                    case 0 -> condition = false;
+                switch (scanner.nextLine()) {
+                    case "1" -> displayOrderScreen();
+                    case "0" -> condition = false;
+                    default -> System.err.println("Invalid input");
                 }
             }
             catch (Exception e){
