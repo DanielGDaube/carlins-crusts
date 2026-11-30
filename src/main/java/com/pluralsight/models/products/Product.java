@@ -1,8 +1,10 @@
-package com.pluralsight;
+package com.pluralsight.models.products;
+
+import com.pluralsight.Purchasable;
 
 import java.math.BigDecimal;
 
-public abstract class Product implements Purchasable{
+public abstract class Product implements Purchasable {
     // 1 private field
     private String name;
 

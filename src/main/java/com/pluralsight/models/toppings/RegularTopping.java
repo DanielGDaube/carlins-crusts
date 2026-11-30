@@ -1,6 +1,6 @@
-package com.pluralsight;
+package com.pluralsight.models.toppings;
 
-public class RegularTopping extends Topping{
+public class RegularTopping extends Topping {
     // Constructor calling Topping super constructor
     public RegularTopping(String name) {
         super(name);

@@ -1,8 +1,8 @@
-package com.pluralsight;
+package com.pluralsight.models.toppings;
 
 import java.math.BigDecimal;
 
-public class Cheese extends PremiumTopping{
+public class Cheese extends PremiumTopping {
     // Constructor calling PremiumTopping super constructor
     public Cheese(String name, boolean extra) {
         super(name, extra);

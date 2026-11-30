@@ -1,4 +1,4 @@
-package com.pluralsight;
+package com.pluralsight.models.toppings;
 
 import java.math.BigDecimal;
 

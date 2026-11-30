@@ -1,5 +1,10 @@
 package com.pluralsight;
 
+import com.pluralsight.models.products.Pizza;
+import com.pluralsight.models.toppings.Cheese;
+import com.pluralsight.models.toppings.Meat;
+import com.pluralsight.models.toppings.RegularTopping;
+import com.pluralsight.models.toppings.Topping;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;

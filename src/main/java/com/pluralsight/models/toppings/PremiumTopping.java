@@ -1,8 +1,8 @@
-package com.pluralsight;
+package com.pluralsight.models.toppings;
 
 import java.math.BigDecimal;
 
-public abstract class PremiumTopping extends Topping{
+public abstract class PremiumTopping extends Topping {
     // 1 unique private field
     private boolean extra;
 

@@ -1,8 +1,8 @@
-package com.pluralsight;
+package com.pluralsight.models.products;
 
 import java.math.BigDecimal;
 
-public class Drink extends Product{
+public class Drink extends Product {
     // 2 private fields
     private int size;
     private String flavor;

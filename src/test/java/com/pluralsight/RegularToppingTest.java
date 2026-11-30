@@ -1,5 +1,7 @@
 package com.pluralsight;
 
+import com.pluralsight.models.toppings.RegularTopping;
+import com.pluralsight.models.toppings.Topping;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;

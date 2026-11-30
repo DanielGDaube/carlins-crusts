@@ -1,10 +1,12 @@
-package com.pluralsight;
+package com.pluralsight.models.products;
+
+import com.pluralsight.models.toppings.Topping;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Pizza extends Product{
+public class Pizza extends Product {
     // 4 private fields
     private int size;
     private String crust;
