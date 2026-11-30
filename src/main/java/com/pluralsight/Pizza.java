@@ -48,4 +48,9 @@ public class Pizza extends Product{
         this.toppings = toppings;
         return this;
     }
+
+    // Adds a new topping to the pizza
+    public void addTopping(Topping topping){
+        toppings.add(topping);
+    }
 }
