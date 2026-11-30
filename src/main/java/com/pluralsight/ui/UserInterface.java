@@ -70,7 +70,10 @@ public class UserInterface {
                         System.out.println("You have added Garlic Knots");
                     }
                     case "4" -> displayCheckoutScreen();
-                    case "0" -> condition = false;
+                    case "0" -> {
+                        currentOrder = new Order();
+                        condition = false;
+                    }
                     default -> System.err.println("Invalid input");
                 }
             }
