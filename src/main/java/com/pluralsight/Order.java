@@ -15,6 +15,21 @@ public class Order implements Purchasable{
         this.products = new ArrayList<>();
     }
 
+    // Adds a new product to the order
+    public void addProduct(Product product){
+        products.add(product);
+    }
+
+    // Removes the first product with a matching name from the order
+    public void removeProduct(String name){
+        for (Product product : products) {
+            if (product.getName().equalsIgnoreCase(name)){
+                products.remove(product);
+                break;
+            }
+        }
+    }
+
     // Overrides getTotal() to return the total sum of all products in the order
     @Override
     public BigDecimal getTotal() {

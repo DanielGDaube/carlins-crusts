@@ -8,6 +8,16 @@ public abstract class Product implements Purchasable {
     // 1 private field
     private String name;
 
+    // Getter/Setter
+    public String getName() {
+        return name;
+    }
+
+    public Product setName(String name) {
+        this.name = name;
+        return this;
+    }
+
     // 1 parameter constructor
     public Product(String name) {
         this.name = name;
