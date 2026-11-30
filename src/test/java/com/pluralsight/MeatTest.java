@@ -16,7 +16,7 @@ class MeatTest {
     }
 
     @Test
-    public void getTotal_MeatToppingPizzaSize12Extra_TotalIsOne(){
+    public void getTotal_MeatToppingPizzaSize12Extra_TotalIsThree(){
         Topping sausage = new Meat("sausage",true);
         BigDecimal expected = new BigDecimal("3.00");
 
