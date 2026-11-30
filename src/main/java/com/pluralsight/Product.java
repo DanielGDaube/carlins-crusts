@@ -1,0 +1,19 @@
+package com.pluralsight;
+
+import java.math.BigDecimal;
+
+public abstract class Product implements Purchasable{
+    // 1 private field
+    private String name;
+
+    // 1 parameter constructor
+    public Product(String name) {
+        this.name = name;
+    }
+
+    // Implements override from Purchasable to be used in child classes
+    @Override
+    public BigDecimal getTotal() {
+        return null;
+    }
+}
