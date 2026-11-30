@@ -41,4 +41,14 @@ public class Order implements Purchasable{
 
         return total;
     }
+
+    @Override
+    public String toString() {
+        StringBuilder builder = new StringBuilder();
+
+        for (Product product : products) {
+            builder.append(product.getName()).append("\n");
+        }
+        return builder.toString();
+    }
 }

@@ -44,6 +44,7 @@ public class UserInterface {
         }
     }
 
+    // Displays current order
     // Displays order screen with options to add menu items, checkout with the order, or cancel the order
     // 1) adds pizza
     // 2) adds a drink
@@ -55,6 +56,7 @@ public class UserInterface {
 
         while (condition){
             try {
+                System.out.println(currentOrder);
 
                 System.out.println("1) Add Pizza\n2) Add Drink");
                 System.out.println("3) Add Garlic Knots\n4) Checkout");
