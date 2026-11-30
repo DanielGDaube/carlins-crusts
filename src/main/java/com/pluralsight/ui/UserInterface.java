@@ -83,7 +83,59 @@ public class UserInterface {
         }
     }
 
-    public void displayPizzaScreen(){}
+    public void displayPizzaScreen(){
+        boolean condition = true;
+
+        while (condition){
+            try {
+                System.out.println("Select your crust:");
+                System.out.println("Thin|Regular|Thick|Cauliflower");
+                String crust = scanner.nextLine();
+
+                System.out.println("Pizza size:");
+                System.out.println("8\"|12\"|16\"");
+                int size = scanner.nextInt();
+                scanner.nextLine();
+
+                System.out.println("Any Toppings?");
+                System.out.println("Yes/No");
+                if (scanner.nextLine().equalsIgnoreCase("yes")) {
+                    int meatPrice;
+                    int meatExtra;
+                    int cheesePrice;
+                    int cheeseExtra;
+                    boolean toppingCondition = true;
+
+                    switch (size){
+                        case 8 -> {
+                            meatPrice = 1
+                        }
+                        case 12 ->;
+                        case 16 ->;
+                    }
+
+                    while (toppingCondition) {
+
+
+                        System.out.println("1) Regular Toppings\n2) Premium Toppings\n0) Go Back");
+
+                        switch (scanner.nextLine()){
+                            case "1" -> System.out.println();
+                            case "2" ->{
+                                System.out.println("----Meats----");
+                            }
+                            case "0" -> toppingCondition = false;
+                        }
+                    }
+                }
+                condition = false;
+                }
+
+            catch (Exception e){
+                System.err.println("Something Went Wrong!");
+            }
+        }
+    }
     public void displayDrinkScreen(){}
     public void displayCheckoutScreen(){}
 }
