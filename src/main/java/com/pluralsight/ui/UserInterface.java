@@ -1,6 +1,7 @@
 package com.pluralsight.ui;
 
 import com.pluralsight.Order;
+import com.pluralsight.models.products.GarlicKnots;
 
 import java.util.Scanner;
 
@@ -43,5 +44,41 @@ public class UserInterface {
         }
     }
 
-    public void displayOrderScreen(){}
+    // Displays order screen with options to add menu items, checkout with the order, or cancel the order
+    // 1) adds pizza
+    // 2) adds a drink
+    // 3) adds garlic knots
+    // 4) displays the checkout screen
+    // 0) cancels the order and returns to the home screen
+    public void displayOrderScreen(){
+        boolean condition = true;
+
+        while (condition){
+            try {
+
+                System.out.println("1) Add Pizza\n2) Add Drink");
+                System.out.println("3) Add Garlic Knots\n4) Checkout");
+                System.out.println("0) Cancel Order");
+
+                switch (scanner.nextLine()) {
+                    case "1" -> displayPizzaScreen();
+                    case "2" -> displayDrinkScreen();
+                    case "3" -> {
+                        currentOrder.addProduct(new GarlicKnots("Garlic Knots"));
+                        System.out.println("You have added Garlic Knots");
+                    }
+                    case "4" -> displayCheckoutScreen();
+                    case "0" -> condition = false;
+                    default -> System.err.println("Invalid input");
+                }
+            }
+            catch (Exception e){
+                System.err.println("Something Went Wrong!");
+            }
+        }
+    }
+
+    public void displayPizzaScreen(){}
+    public void displayDrinkScreen(){}
+    public void displayCheckoutScreen(){}
 }
