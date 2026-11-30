@@ -1,0 +1,51 @@
+package com.pluralsight;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Pizza extends Product{
+    // 4 private fields
+    private int size;
+    private String crust;
+    private boolean stuffedCrust;
+    private List<Topping> toppings;
+
+    // 4 parameter constructor calling Product super constructor
+    // Initializes the toppings list
+    public Pizza(String name, int size, String crust, boolean stuffedCrust) {
+        super(name);
+        this.size = size;
+        this.crust = crust;
+        this.stuffedCrust = stuffedCrust;
+        this.toppings = new ArrayList<>();
+    }
+
+    // Getters/Setters
+    public int getSize() {return size;}
+
+    public Pizza setSize(int size) {
+        this.size = size;
+        return this;
+    }
+
+    public String getCrust() {return crust;}
+
+    public Pizza setCrust(String crust) {
+        this.crust = crust;
+        return this;
+    }
+
+    public boolean isStuffedCrust() {return stuffedCrust;}
+
+    public Pizza setStuffedCrust(boolean stuffedCrust) {
+        this.stuffedCrust = stuffedCrust;
+        return this;
+    }
+
+    public List<Topping> getToppings() {return toppings;}
+
+    public Pizza setToppings(List<Topping> toppings) {
+        this.toppings = toppings;
+        return this;
+    }
+}
