@@ -1,5 +1,6 @@
 package com.pluralsight;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -52,5 +53,23 @@ public class Pizza extends Product{
     // Adds a new topping to the pizza
     public void addTopping(Topping topping){
         toppings.add(topping);
+    }
+
+    // Returns the price of a pizza based on size plus the total cost of toppings
+    @Override
+    public BigDecimal getTotal() {
+        BigDecimal total = BigDecimal.ZERO;
+
+        switch (size){
+            case 8 -> total = new BigDecimal("8.50");
+            case 12 -> total = new BigDecimal("12.00");
+            case 16 -> total = new BigDecimal("16.50");
+        }
+
+        for (Topping topping : toppings) {
+            total = total.add(topping.getTotal(size));
+        }
+
+        return total;
     }
 }
