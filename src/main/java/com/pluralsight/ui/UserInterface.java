@@ -4,6 +4,7 @@ import com.pluralsight.MenuLoader;
 import com.pluralsight.Order;
 import com.pluralsight.ReceiptWriter;
 import com.pluralsight.models.products.Drink;
+import com.pluralsight.models.products.GarlicKnots;
 import com.pluralsight.models.products.Pizza;
 import com.pluralsight.models.products.Product;
 import com.pluralsight.models.toppings.PremiumTopping;
@@ -78,7 +79,7 @@ public class UserInterface {
 
                 System.out.println("1) Add Pizza\n2) Add Drink");
                 System.out.println("3) Add Garlic Knots $1.50\n4) Checkout");
-                System.out.println("0) Cancel Order");
+                System.out.println("5) Edit Item\n0) Cancel Order");
 
                 switch (scanner.nextLine()) {
                     case "1" -> displayPizzaScreen();
@@ -88,8 +89,21 @@ public class UserInterface {
                         System.out.println("You have added Garlic Knots");
                     }
                     case "4" -> {
+                        if (!currentOrder.getProducts().isEmpty()) {
                         displayCheckoutScreen();
                         condition = false;
+                        }
+                        else {
+                            System.out.println("There are no items in the order");
+                        }
+                    }
+                    case "5" -> {
+                        if (!currentOrder.getProducts().isEmpty()) {
+                            displayEditScreen();
+                        }
+                        else {
+                            System.out.println("There are no items in the order");
+                        }
                     }
                     case "0" -> {
                         currentOrder = new Order();
@@ -147,31 +161,22 @@ public class UserInterface {
     }
 
     // Displays screen to add new drinks to the order
-    // User selects size and flavor
+    // User selects size and drink
     public void displayDrinkScreen(){
-        String name = "";
-
         System.out.println("What size?");
         System.out.println("1) Small $2.00|2) Medium $2.50|3) Large $3.00");
         int size = scanner.nextInt();
         scanner.nextLine();
 
-        System.out.println("What flavor?");
-        String flavor = scanner.nextLine();
+        System.out.println("What drink?");
+        String name = scanner.nextLine();
 
-        switch (size){
-            case 1 -> name = name + "Small ";
-            case 2 -> name = name + "Medium ";
-            case 3 -> name = name + "Large ";
-        }
-        name = name + flavor;
-
-        currentOrder.addProduct(new Drink(name,size,flavor));
+        currentOrder.addProduct(new Drink(name,size));
         System.out.println("You have added a drink");
     }
+
     public void displayCheckoutScreen(){
         try {
-            if (!currentOrder.getProducts().isEmpty()) {
                 System.out.println("----Current Order----");
                 for (Product product : currentOrder.getProducts()) {
                     System.out.print(product);
@@ -189,12 +194,102 @@ public class UserInterface {
 
                     receiptWriter.writeReceipt(fileName);
                 }
-            } else {
-                System.out.println("There are no items in the order");
-            }
         }
         catch (Exception e){
             System.err.println("Something Went Wrong!");
+        }
+    }
+
+    // Allows a user to edit and remove items from the order
+    // Displays all items and lets the user select one
+    // Asks the user if they would like to remove or edit the item
+    // Garlic Knots cannot be edited
+    // Asks the user what they would like to edit about the item
+    public void displayEditScreen(){
+        while (true){
+            try {
+
+                System.out.println("Select an item to edit");
+                for (int i = 0; i < currentOrder.getProducts().size(); i++) {
+                    System.out.print(i + 1 + ") " + currentOrder.getProducts().get(i));
+                }
+                System.out.print("\n0) Go Back");
+                System.out.println();
+
+                int input = scanner.nextInt();
+                scanner.nextLine();
+
+                if (input == 0) {
+                    break;
+                }
+
+                Product editProduct = currentOrder.getProducts().get(input - 1);
+
+                boolean condition = true;
+
+                while (condition) {
+                    System.out.println("What would you like to do?");
+                    System.out.println("1) Remove Item");
+                    if (!(editProduct instanceof GarlicKnots)) {
+                        System.out.println("2) Edit Item");
+                    }
+                    System.out.println("0) Go Back");
+
+                    switch (scanner.nextLine()) {
+                        case "1" -> {
+                            currentOrder.removeProduct(editProduct);
+                            condition = false;
+                        }
+                        case "2" -> {
+                            if (editProduct instanceof Drink) {
+                                System.out.println("1) Change Size\n2) Change Drink");
+
+                                switch (scanner.nextLine()) {
+                                    case "1" -> {
+                                        System.out.println("What size would you like?");
+                                        System.out.println("1) Small\n2) Medium\n3) Large");
+
+
+                                        ((Drink) editProduct).setSize(scanner.nextInt());
+                                        scanner.nextLine();
+                                    }
+                                    case "2" -> {
+                                        System.out.println("What drink would you like?");
+                                        ((Drink) editProduct).setName(scanner.nextLine());
+                                    }
+                                }
+                            } else if (editProduct instanceof Pizza) {
+                                System.out.println("1) Change Crust\n2) Change Size\n3) Change Stuffed Crust\n4) Edit Toppings");
+
+                                switch (scanner.nextLine()) {
+                                    case "1" -> {
+                                        System.out.println("What Crust?");
+                                        System.out.println("Thin|Regular|Thick|Cauliflower");
+
+                                        ((Pizza) editProduct).setCrust(scanner.nextLine());
+                                    }
+                                    case "2" -> {
+                                        System.out.println("What Size?");
+                                        System.out.println("8\" $8.50|12\" $12.00|16\" $16.50");
+
+                                        ((Pizza) editProduct).setSize(scanner.nextInt());
+                                        scanner.nextLine();
+                                    }
+                                    case "3" ->
+                                            ((Pizza) editProduct).setStuffedCrust(!((Pizza) editProduct).isStuffedCrust());
+                                    case "4" ->
+                                            displayToppingScreen(((Pizza) editProduct).getSize(), ((Pizza) editProduct).getToppings());
+                                }
+                            }
+                            condition = false;
+                        }
+                        case "0" -> condition = false;
+                    }
+                }
+            }
+            catch (Exception e){
+                System.err.println("Something Went Wrong!");
+            }
         }
     }
 

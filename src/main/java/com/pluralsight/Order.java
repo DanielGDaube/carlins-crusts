@@ -23,14 +23,9 @@ public class Order implements Purchasable{
         products.add(product);
     }
 
-    // Removes the first product with a matching name from the order
-    public void removeProduct(String name){
-        for (Product product : products) {
-            if (product.getName().equalsIgnoreCase(name)){
-                products.remove(product);
-                break;
-            }
-        }
+    // Removes the matching product from the order
+    public void removeProduct(Product product){
+        products.remove(product);
     }
 
     // Overrides getTotal() to return the total sum of all products in the order

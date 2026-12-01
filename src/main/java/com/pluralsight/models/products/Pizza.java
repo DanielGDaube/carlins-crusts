@@ -84,14 +84,14 @@ public class Pizza extends Product {
         if (stuffedCrust){
             pizzaString.append("Stuffed ");
         }
-        pizzaString.append(crust).append(" crust");
+        pizzaString.append(crust).append(" crust").append(" $").append(getTotal());
         if (!toppings.isEmpty()){
             pizzaString.append("\n Toppings: ");
             for (Topping topping : toppings) {
                 pizzaString.append(topping).append(" ");
                 }
             }
-        pizzaString.append("\n$").append(getTotal());
+        pizzaString.append("\n");
 
         return pizzaString.toString();
     }

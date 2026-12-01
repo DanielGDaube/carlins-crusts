@@ -3,24 +3,16 @@ package com.pluralsight.models.products;
 import java.math.BigDecimal;
 
 public class Drink extends Product {
-    // 2 private fields
+    // 1 private fields
     private int size;
-    private String flavor;
 
-    // 3 parameter constructor callin Product super constructor
-    public Drink(String name, int size, String flavor) {
+    // 2 parameter constructor calling Product super constructor
+    public Drink(String name, int size) {
         super(name);
         this.size = size;
-        this.flavor = flavor;
     }
 
-    // Getters/Setters
-    public String getFlavor() {return flavor;}
-
-    public Drink setFlavor(String flavor) {
-        this.flavor = flavor;
-        return this;
-    }
+    // Getter/Setter
 
     public int getSize() {return size;}
 
@@ -43,5 +35,18 @@ public class Drink extends Product {
             case 3 -> total = new BigDecimal("3.00");
         }
         return total;
+    }
+
+    @Override
+    public String toString() {
+        String drinkName = "";
+
+        switch (size){
+            case 1 -> drinkName = drinkName + "Small ";
+            case 2 -> drinkName = drinkName + "Medium ";
+            case 3 -> drinkName = drinkName + "Large ";
+        }
+        drinkName = drinkName + getName() + " $" +getTotal() +"\n";
+        return drinkName;
     }
 }
