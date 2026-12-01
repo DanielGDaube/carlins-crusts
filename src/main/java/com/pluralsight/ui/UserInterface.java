@@ -87,7 +87,10 @@ public class UserInterface {
                         currentOrder.addProduct(menuLoader.getGarlicKnots());
                         System.out.println("You have added Garlic Knots");
                     }
-                    case "4" -> displayCheckoutScreen();
+                    case "4" -> {
+                        displayCheckoutScreen();
+                        condition = false;
+                    }
                     case "0" -> {
                         currentOrder = new Order();
                         condition = false;
