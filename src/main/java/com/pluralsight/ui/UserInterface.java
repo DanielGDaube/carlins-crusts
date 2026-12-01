@@ -2,6 +2,7 @@ package com.pluralsight.ui;
 
 import com.pluralsight.MenuLoader;
 import com.pluralsight.Order;
+import com.pluralsight.ReceiptWriter;
 import com.pluralsight.models.products.Drink;
 import com.pluralsight.models.products.Pizza;
 import com.pluralsight.models.products.Product;
@@ -9,12 +10,18 @@ import com.pluralsight.models.toppings.PremiumTopping;
 import com.pluralsight.models.toppings.Topping;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
 public class UserInterface {
     private static Scanner scanner = new Scanner(System.in);
+
+    private static final String DATETIME_PATTERN = "yyyyMMdd-HHmmss";
+
+    private static final DateTimeFormatter DATETIME_FMT = DateTimeFormatter.ofPattern(DATETIME_PATTERN);
 
     // 2 private fields
     private Order currentOrder;
@@ -160,15 +167,31 @@ public class UserInterface {
         System.out.println("You have added a drink");
     }
     public void displayCheckoutScreen(){
-        if (!currentOrder.getProducts().isEmpty()) {
-            System.out.println("----Current Order----");
-            for (Product product : currentOrder.getProducts()) {
-                System.out.println(product + " $" + product.getTotal());
+        try {
+            if (!currentOrder.getProducts().isEmpty()) {
+                System.out.println("----Current Order----");
+                for (Product product : currentOrder.getProducts()) {
+                    System.out.println(product);
+                }
+                System.out.println("Your total is $" + currentOrder.getTotal());
+
+                System.out.println("Would you like to proceed with checkout?");
+                System.out.println("Yes) checkout  No) return to menu");
+
+                if (scanner.nextLine().equalsIgnoreCase("yes")) {
+                    ReceiptWriter receiptWriter = new ReceiptWriter(currentOrder);
+
+                    String fileName = LocalDateTime.now().format(DATETIME_FMT);
+                    fileName = fileName + ".txt";
+
+                    receiptWriter.writeReceipt(fileName);
+                }
+            } else {
+                System.out.println("There are no items in the order");
             }
-            System.out.println("Your total is $" + currentOrder.getTotal());
         }
-        else {
-            System.out.println("There are no items in the order");
+        catch (Exception e){
+            System.err.println("Something Went Wrong!");
         }
     }
 

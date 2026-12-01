@@ -31,6 +31,6 @@ public abstract class Product implements Purchasable {
 
     @Override
     public String toString() {
-        return name;
+        return name + " $" + getTotal();
     }
 }
