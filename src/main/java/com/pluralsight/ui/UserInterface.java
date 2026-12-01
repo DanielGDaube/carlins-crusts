@@ -69,7 +69,7 @@ public class UserInterface {
                 System.out.println(currentOrder);
 
                 System.out.println("1) Add Pizza\n2) Add Drink");
-                System.out.println("3) Add Garlic Knots\n4) Checkout");
+                System.out.println("3) Add Garlic Knots $1.50\n4) Checkout");
                 System.out.println("0) Cancel Order");
 
                 switch (scanner.nextLine()) {
