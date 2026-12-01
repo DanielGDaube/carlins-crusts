@@ -159,7 +159,18 @@ public class UserInterface {
         currentOrder.addProduct(new Drink(name,size,flavor));
         System.out.println("You have added a drink");
     }
-    public void displayCheckoutScreen(){}
+    public void displayCheckoutScreen(){
+        if (!currentOrder.getProducts().isEmpty()) {
+            System.out.println("----Current Order----");
+            for (Product product : currentOrder.getProducts()) {
+                System.out.println(product + " $" + product.getTotal());
+            }
+            System.out.println("Your total is $" + currentOrder.getTotal());
+        }
+        else {
+            System.out.println("There are no items in the order");
+        }
+    }
 
     // Displays menus for customers to select different toppings for their pizza and displays current selected toppings
     // Users can choose to view Regular Toppings, Premium Toppings, and Sauces. Selecting 0 returns to the main pizza screen
