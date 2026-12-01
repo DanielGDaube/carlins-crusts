@@ -1,10 +1,7 @@
 package com.pluralsight;
 
 import com.pluralsight.models.products.GarlicKnots;
-import com.pluralsight.models.toppings.Cheese;
-import com.pluralsight.models.toppings.Meat;
-import com.pluralsight.models.toppings.RegularTopping;
-import com.pluralsight.models.toppings.Topping;
+import com.pluralsight.models.toppings.*;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -12,28 +9,47 @@ import java.util.List;
 
 // Stores default uncustomized menu items for easy management
 public class Menu {
-    // 3 private fields
+    // 4 private fields
     private List<Topping> premiumToppings;
     private List<Topping> regularToppings;
+    private List<Topping> sauces;
     private GarlicKnots garlicKnots;
+
+    private Meat meat;
+    private Cheese cheese;
+
+    public Meat getMeat() {
+        return meat;
+    }
+
+    public Cheese getCheese() {
+        return cheese;
+    }
 
     // Getters
     public List<Topping> getPremiumToppings() {return premiumToppings;}
 
     public List<Topping> getRegularToppings() {return regularToppings;}
 
+    public List<Topping> getSauces() {return sauces;}
+
     public GarlicKnots getGarlicKnots() {return garlicKnots;}
 
     // Constructor
-    // Initializes the 2 lists and garlic knots
+    // Initializes the 3 lists and garlic knots
     public Menu() {
         this.premiumToppings = new ArrayList<>();
         this.regularToppings = new ArrayList<>();
+        this.sauces = new ArrayList<>();
         this.garlicKnots = new GarlicKnots("Garlic Knots");
+        this.meat = new Meat("meat",false);
+        this.cheese = new Cheese("cheese",false);
     }
 
     // Adds premium toppings to the list
     public void loadPremiumToppings(){
+        premiumToppings.clear();
+
         Meat sausage = new Meat("Sausage",false);
         Meat pepperoni = new Meat("Pepperoni",false);
         Meat ham = new Meat("Ham",false);
@@ -54,6 +70,8 @@ public class Menu {
 
     // Adds regular toppings to the list
    public void loadRegularToppings(){
+        regularToppings.clear();
+
        RegularTopping onions = new RegularTopping("Onions");
        RegularTopping mushrooms = new RegularTopping("Mushrooms");
        RegularTopping bellPeppers = new RegularTopping("Bell Peppers");
@@ -67,4 +85,18 @@ public class Menu {
        Collections.addAll(regularToppings, onions, mushrooms, bellPeppers, olives,
                tomatoes, spinach, basil, pineapple, anchovies);
    }
+
+   // Adds sauces to the list
+    public void loadSauces(){
+        sauces.clear();
+
+        Sauce marinara = new Sauce("Marinara");
+        Sauce alfredo = new Sauce("Alfredo");
+        Sauce pesto = new Sauce("Pesto");
+        Sauce bbq = new Sauce("Bbq");
+        Sauce buffalo = new Sauce("Buffalo");
+        Sauce oliveOil = new Sauce("Olive Oil");
+
+        Collections.addAll(sauces, marinara, alfredo, pesto, bbq, buffalo, oliveOil);
+    }
 }

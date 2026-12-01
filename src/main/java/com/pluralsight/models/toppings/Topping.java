@@ -26,4 +26,9 @@ public abstract class Topping {
     public BigDecimal getTotal(int size){
         return BigDecimal.ZERO;
     }
+
+    @Override
+    public String toString() {
+        return name;
+    }
 }

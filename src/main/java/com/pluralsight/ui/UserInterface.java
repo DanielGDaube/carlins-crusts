@@ -3,7 +3,13 @@ package com.pluralsight.ui;
 import com.pluralsight.Menu;
 import com.pluralsight.Order;
 import com.pluralsight.models.products.Drink;
+import com.pluralsight.models.products.Pizza;
+import com.pluralsight.models.toppings.PremiumTopping;
+import com.pluralsight.models.toppings.Topping;
 
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class UserInterface {
@@ -86,7 +92,39 @@ public class UserInterface {
             }
         }
     }
-    public void displayPizzaScreen(){}
+
+    // Displays a screen that lets the customer customize a pizza and add it to the order
+    // Customer chooses crust, size, toppings, and stuffed crust
+    // Choosing to add toppings calls displayToppingScreen()
+    public void displayPizzaScreen(){
+            try {
+                System.out.println("Select your crust:");
+                System.out.println("Thin|Regular|Thick|Cauliflower");
+                String crust = scanner.nextLine();
+
+                System.out.println("Pizza size:");
+                System.out.println("8\" $8.50|12\" $12.00|16\" $16.50");
+                int size = scanner.nextInt();
+                scanner.nextLine();
+
+                System.out.println("Any Toppings?");
+                System.out.println("Yes/No");
+                if (scanner.nextLine().equalsIgnoreCase("yes")) {
+                    displayToppingScreen(size);
+                }
+
+                System.out.println("Would you like stuffed crust?");
+                System.out.println("Yes/No");
+                boolean stuffedCrust = scanner.nextLine().equalsIgnoreCase("yes");
+
+                String name = size + "\" " + crust + " Crust";
+
+                currentOrder.addProduct(new Pizza(name, size, crust, stuffedCrust));
+            }
+            catch (Exception e){
+                System.err.println("Something Went Wrong!");
+            }
+    }
 
     // Displays screen to add new drinks to the order
     // User selects size and flavor
@@ -112,4 +150,128 @@ public class UserInterface {
         System.out.println("You have added a drink");
     }
     public void displayCheckoutScreen(){}
+
+    // Displays menus for customers to select different toppings for their pizza and displays current selected toppings
+    // Users can choose to view Regular Toppings, Premium Toppings, and Sauces. Selecting 0 returns to the main pizza screen
+    // Users can add any amount of toppings to their pizza
+    // Premium toppings display a price based on pizza size.
+    // After selecting a premium topping the customer will be asked if they want extra for an added cost
+    public void displayToppingScreen(int size){
+        List<Topping> toppings = new ArrayList<>();
+
+        boolean condition = true;
+
+        while (condition){
+            try {
+                if (!toppings.isEmpty()){
+                    System.out.println("Current Toppings");
+                    for (Topping topping : toppings) {
+                        System.out.print(topping + " ");
+                    }
+                }
+
+                System.out.println();
+                System.out.println("1) Regular Toppings\n2) Premium Toppings\n3) Sauces\n0) Go Back");
+
+                switch (scanner.nextLine()){
+                    case "1" -> {
+                        // Displays the regular topping options, 0 returns to the topping screen options
+                        while (true) {
+                            menu.loadRegularToppings();
+
+                            System.out.println("----Regular Toppings----");
+                            for (int i = 0; i < menu.getRegularToppings().size(); i++) {
+                                System.out.print(i + 1 + ") " + menu.getRegularToppings().get(i) + " ");
+                            }
+                            System.out.print("0) Go Back");
+                            System.out.println();
+
+                            int input = scanner.nextInt();
+                            scanner.nextLine();
+
+                            if (input == 0) {
+                                break;
+                            }
+
+                            Topping topping = menu.getRegularToppings().get(input - 1);
+
+                            toppings.add(topping);
+                            System.out.println(topping + " has been added");
+                        }
+                    }
+                    case "2" -> {
+                        // Displays the premium topping options and related cost, 0 returns to the topping screen options
+                        while (true) {
+                            menu.loadPremiumToppings();
+
+                            System.out.println("----Premium Toppings----");
+                            System.out.println("$" + menu.getMeat().getTotal(size) + " each for meats and $"
+                                    + menu.getCheese().getTotal(size) + " each for cheese");
+                            for (int i = 0; i < menu.getPremiumToppings().size(); i++) {
+                                System.out.print(i + 1 + ") " + menu.getPremiumToppings().get(i) + " ");
+                            }
+                            System.out.print("0) Go Back");
+                            System.out.println();
+
+                            int input = scanner.nextInt();
+                            scanner.nextLine();
+
+                            if (input == 0) {
+                                break;
+                            }
+
+                            Topping topping = menu.getPremiumToppings().get(input - 1);
+
+                            // Sets extra to true to calculate the extra cost so it can be displayed, then sets extra back to false
+                            ((PremiumTopping) topping).setExtra(true);
+                            BigDecimal extraCost = topping.getTotal(size);
+                            ((PremiumTopping) topping).setExtra(false);
+                            extraCost = extraCost.subtract(topping.getTotal(size));
+
+                            System.out.println("Extra? +$" + extraCost);
+                            System.out.println("Yes/No");
+
+                            if (scanner.nextLine().equalsIgnoreCase("yes")) {
+                                ((PremiumTopping) topping).setExtra(true);
+                            }
+
+                            toppings.add(topping);
+                            System.out.println(topping + " has been added");
+                        }
+                    }
+                    case "3" -> {
+                        // Displays the sauce options, 0 returns to the topping screen options
+                        while (true) {
+                            menu.loadSauces();
+
+                            System.out.println("----Sauces----");
+                            for (int i = 0; i < menu.getSauces().size(); i++) {
+                                System.out.print(i + 1 + ") " + menu.getSauces().get(i) + " ");
+                            }
+                            System.out.print("0) Go Back");
+                            System.out.println();
+
+                            int input = scanner.nextInt();
+                            scanner.nextLine();
+
+                            if (input == 0) {
+                                break;
+                            }
+
+                            Topping topping = menu.getSauces().get(input - 1);
+
+                            toppings.add(topping);
+                            System.out.println(topping + " has been added");
+                        }
+                    }
+                    case "0" -> condition = false;
+                    default -> System.out.println("Invalid Input");
+                }
+
+            }
+            catch (Exception e){
+                System.err.println("Something Went Wrong!");
+            }
+        }
+    }
 }
