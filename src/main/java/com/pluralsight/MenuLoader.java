@@ -16,13 +16,13 @@ public class MenuLoader {
     private GarlicKnots garlicKnots;
 
     // Plain objects for displaying prices
-    private Meat meat;
-    private Cheese cheese;
+    private Topping meat;
+    private Topping cheese;
 
     // Getters
-    public Meat getMeat() {return meat;}
+    public Topping getMeat() {return meat;}
 
-    public Cheese getCheese() {return cheese;}
+    public Topping getCheese() {return cheese;}
 
     public List<Topping> getPremiumToppings() {return premiumToppings;}
 
@@ -33,7 +33,7 @@ public class MenuLoader {
     public GarlicKnots getGarlicKnots() {return garlicKnots;}
 
     // Constructor
-    // Initializes the 3 lists and garlic knots
+    // Initializes the 3 lists, the 2 plain objects, and garlic knots
     public MenuLoader() {
         this.premiumToppings = new ArrayList<>();
         this.regularToppings = new ArrayList<>();
