@@ -9,24 +9,21 @@ import java.util.List;
 
 // Stores default uncustomized menu items for easy management
 public class MenuLoader {
-    // 4 private fields
+    // 6 private fields
     private List<Topping> premiumToppings;
     private List<Topping> regularToppings;
     private List<Topping> sauces;
     private GarlicKnots garlicKnots;
 
+    // Plain objects for displaying prices
     private Meat meat;
     private Cheese cheese;
 
-    public Meat getMeat() {
-        return meat;
-    }
-
-    public Cheese getCheese() {
-        return cheese;
-    }
-
     // Getters
+    public Meat getMeat() {return meat;}
+
+    public Cheese getCheese() {return cheese;}
+
     public List<Topping> getPremiumToppings() {return premiumToppings;}
 
     public List<Topping> getRegularToppings() {return regularToppings;}
