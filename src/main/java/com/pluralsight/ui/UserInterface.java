@@ -1,6 +1,6 @@
 package com.pluralsight.ui;
 
-import com.pluralsight.Menu;
+import com.pluralsight.MenuLoader;
 import com.pluralsight.Order;
 import com.pluralsight.models.products.Drink;
 import com.pluralsight.models.products.Pizza;
@@ -17,13 +17,13 @@ public class UserInterface {
 
     // 2 private fields
     private Order currentOrder;
-    private Menu menu;
+    private MenuLoader menuLoader;
 
     // Constructor
     // Initializes menu
     public UserInterface(Order currentOrder) {
         this.currentOrder = currentOrder;
-        menu = new Menu();
+        menuLoader = new MenuLoader();
     }
 
     // Getter/Setter
@@ -76,7 +76,7 @@ public class UserInterface {
                     case "1" -> displayPizzaScreen();
                     case "2" -> displayDrinkScreen();
                     case "3" -> {
-                        currentOrder.addProduct(menu.getGarlicKnots());
+                        currentOrder.addProduct(menuLoader.getGarlicKnots());
                         System.out.println("You have added Garlic Knots");
                     }
                     case "4" -> displayCheckoutScreen();
@@ -177,11 +177,11 @@ public class UserInterface {
                     case "1" -> {
                         // Displays the regular topping options, 0 returns to the topping screen options
                         while (true) {
-                            menu.loadRegularToppings();
+                            menuLoader.loadRegularToppings();
 
                             System.out.println("----Regular Toppings----");
-                            for (int i = 0; i < menu.getRegularToppings().size(); i++) {
-                                System.out.print(i + 1 + ") " + menu.getRegularToppings().get(i) + " ");
+                            for (int i = 0; i < menuLoader.getRegularToppings().size(); i++) {
+                                System.out.print(i + 1 + ") " + menuLoader.getRegularToppings().get(i) + " ");
                             }
                             System.out.print("0) Go Back");
                             System.out.println();
@@ -193,7 +193,7 @@ public class UserInterface {
                                 break;
                             }
 
-                            Topping topping = menu.getRegularToppings().get(input - 1);
+                            Topping topping = menuLoader.getRegularToppings().get(input - 1);
 
                             toppings.add(topping);
                             System.out.println(topping + " has been added");
@@ -202,13 +202,13 @@ public class UserInterface {
                     case "2" -> {
                         // Displays the premium topping options and related cost, 0 returns to the topping screen options
                         while (true) {
-                            menu.loadPremiumToppings();
+                            menuLoader.loadPremiumToppings();
 
                             System.out.println("----Premium Toppings----");
-                            System.out.println("$" + menu.getMeat().getTotal(size) + " each for meats and $"
-                                    + menu.getCheese().getTotal(size) + " each for cheese");
-                            for (int i = 0; i < menu.getPremiumToppings().size(); i++) {
-                                System.out.print(i + 1 + ") " + menu.getPremiumToppings().get(i) + " ");
+                            System.out.println("$" + menuLoader.getMeat().getTotal(size) + " each for meats and $"
+                                    + menuLoader.getCheese().getTotal(size) + " each for cheese");
+                            for (int i = 0; i < menuLoader.getPremiumToppings().size(); i++) {
+                                System.out.print(i + 1 + ") " + menuLoader.getPremiumToppings().get(i) + " ");
                             }
                             System.out.print("0) Go Back");
                             System.out.println();
@@ -220,7 +220,7 @@ public class UserInterface {
                                 break;
                             }
 
-                            Topping topping = menu.getPremiumToppings().get(input - 1);
+                            Topping topping = menuLoader.getPremiumToppings().get(input - 1);
 
                             // Sets extra to true to calculate the extra cost so it can be displayed, then sets extra back to false
                             ((PremiumTopping) topping).setExtra(true);
@@ -242,11 +242,11 @@ public class UserInterface {
                     case "3" -> {
                         // Displays the sauce options, 0 returns to the topping screen options
                         while (true) {
-                            menu.loadSauces();
+                            menuLoader.loadSauces();
 
                             System.out.println("----Sauces----");
-                            for (int i = 0; i < menu.getSauces().size(); i++) {
-                                System.out.print(i + 1 + ") " + menu.getSauces().get(i) + " ");
+                            for (int i = 0; i < menuLoader.getSauces().size(); i++) {
+                                System.out.print(i + 1 + ") " + menuLoader.getSauces().get(i) + " ");
                             }
                             System.out.print("0) Go Back");
                             System.out.println();
@@ -258,7 +258,7 @@ public class UserInterface {
                                 break;
                             }
 
-                            Topping topping = menu.getSauces().get(input - 1);
+                            Topping topping = menuLoader.getSauces().get(input - 1);
 
                             toppings.add(topping);
                             System.out.println(topping + " has been added");

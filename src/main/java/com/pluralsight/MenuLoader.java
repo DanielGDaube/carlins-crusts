@@ -8,7 +8,7 @@ import java.util.Collections;
 import java.util.List;
 
 // Stores default uncustomized menu items for easy management
-public class Menu {
+public class MenuLoader {
     // 4 private fields
     private List<Topping> premiumToppings;
     private List<Topping> regularToppings;
@@ -37,7 +37,7 @@ public class Menu {
 
     // Constructor
     // Initializes the 3 lists and garlic knots
-    public Menu() {
+    public MenuLoader() {
         this.premiumToppings = new ArrayList<>();
         this.regularToppings = new ArrayList<>();
         this.sauces = new ArrayList<>();
