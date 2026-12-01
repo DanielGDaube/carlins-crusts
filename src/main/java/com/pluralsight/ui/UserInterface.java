@@ -1,8 +1,15 @@
 package com.pluralsight.ui;
 
 import com.pluralsight.Order;
+import com.pluralsight.models.products.Drink;
 import com.pluralsight.models.products.GarlicKnots;
+import com.pluralsight.models.toppings.Cheese;
+import com.pluralsight.models.toppings.Meat;
+import com.pluralsight.models.toppings.Topping;
 
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class UserInterface {
@@ -82,60 +89,30 @@ public class UserInterface {
             }
         }
     }
+    public void displayPizzaScreen(){}
 
-    public void displayPizzaScreen(){
-        boolean condition = true;
+    // Displays screen to add new drinks to the order
+    // User selects size and flavor
+    public void displayDrinkScreen(){
+        String name = "";
 
-        while (condition){
-            try {
-                System.out.println("Select your crust:");
-                System.out.println("Thin|Regular|Thick|Cauliflower");
-                String crust = scanner.nextLine();
+        System.out.println("What size?");
+        System.out.println("1) Small|2) Medium|3) Large");
+        int size = scanner.nextInt();
+        scanner.nextLine();
 
-                System.out.println("Pizza size:");
-                System.out.println("8\"|12\"|16\"");
-                int size = scanner.nextInt();
-                scanner.nextLine();
+        System.out.println("What flavor?");
+        String flavor = scanner.nextLine();
 
-                System.out.println("Any Toppings?");
-                System.out.println("Yes/No");
-                if (scanner.nextLine().equalsIgnoreCase("yes")) {
-                    int meatPrice;
-                    int meatExtra;
-                    int cheesePrice;
-                    int cheeseExtra;
-                    boolean toppingCondition = true;
-
-                    switch (size){
-                        case 8 -> {
-                            meatPrice = 1
-                        }
-                        case 12 ->;
-                        case 16 ->;
-                    }
-
-                    while (toppingCondition) {
-
-
-                        System.out.println("1) Regular Toppings\n2) Premium Toppings\n0) Go Back");
-
-                        switch (scanner.nextLine()){
-                            case "1" -> System.out.println();
-                            case "2" ->{
-                                System.out.println("----Meats----");
-                            }
-                            case "0" -> toppingCondition = false;
-                        }
-                    }
-                }
-                condition = false;
-                }
-
-            catch (Exception e){
-                System.err.println("Something Went Wrong!");
-            }
+        switch (size){
+            case 1 -> name = name + "Small ";
+            case 2 -> name = name + "Medium ";
+            case 4 -> name = name + "Large ";
         }
+        name = name + flavor;
+
+        currentOrder.addProduct(new Drink(name,size,flavor));
+        System.out.println("You have added a drink");
     }
-    public void displayDrinkScreen(){}
     public void displayCheckoutScreen(){}
 }
