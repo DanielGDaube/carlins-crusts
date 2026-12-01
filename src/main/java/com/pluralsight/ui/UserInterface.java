@@ -132,7 +132,7 @@ public class UserInterface {
         String name = "";
 
         System.out.println("What size?");
-        System.out.println("1) Small|2) Medium|3) Large");
+        System.out.println("1) Small $2.00|2) Medium $2.50|3) Large $3.00");
         int size = scanner.nextInt();
         scanner.nextLine();
 
@@ -142,7 +142,7 @@ public class UserInterface {
         switch (size){
             case 1 -> name = name + "Small ";
             case 2 -> name = name + "Medium ";
-            case 4 -> name = name + "Large ";
+            case 3 -> name = name + "Large ";
         }
         name = name + flavor;
 
