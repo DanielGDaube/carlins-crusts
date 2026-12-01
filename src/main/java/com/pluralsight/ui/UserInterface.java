@@ -1,26 +1,23 @@
 package com.pluralsight.ui;
 
+import com.pluralsight.Menu;
 import com.pluralsight.Order;
 import com.pluralsight.models.products.Drink;
-import com.pluralsight.models.products.GarlicKnots;
-import com.pluralsight.models.toppings.Cheese;
-import com.pluralsight.models.toppings.Meat;
-import com.pluralsight.models.toppings.Topping;
 
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
 
 public class UserInterface {
     private static Scanner scanner = new Scanner(System.in);
 
-    // 1 private field
+    // 2 private fields
     private Order currentOrder;
+    private Menu menu;
 
     // Constructor
+    // Initializes menu
     public UserInterface(Order currentOrder) {
         this.currentOrder = currentOrder;
+        menu = new Menu();
     }
 
     // Getter/Setter
@@ -73,7 +70,7 @@ public class UserInterface {
                     case "1" -> displayPizzaScreen();
                     case "2" -> displayDrinkScreen();
                     case "3" -> {
-                        currentOrder.addProduct(new GarlicKnots("Garlic Knots"));
+                        currentOrder.addProduct(menu.getGarlicKnots());
                         System.out.println("You have added Garlic Knots");
                     }
                     case "4" -> displayCheckoutScreen();
