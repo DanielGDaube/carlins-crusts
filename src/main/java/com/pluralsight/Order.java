@@ -10,6 +10,9 @@ public class Order implements Purchasable{
     // 1 private field
     private List<Product> products;
 
+    // Getter
+    public List<Product> getProducts() {return products;}
+
     // Constructor initializes products list
     public Order() {
         this.products = new ArrayList<>();

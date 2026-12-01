@@ -4,6 +4,7 @@ import com.pluralsight.MenuLoader;
 import com.pluralsight.Order;
 import com.pluralsight.models.products.Drink;
 import com.pluralsight.models.products.Pizza;
+import com.pluralsight.models.products.Product;
 import com.pluralsight.models.toppings.PremiumTopping;
 import com.pluralsight.models.toppings.Topping;
 
@@ -97,6 +98,8 @@ public class UserInterface {
     // Customer chooses crust, size, toppings, and stuffed crust
     // Choosing to add toppings calls displayToppingScreen()
     public void displayPizzaScreen(){
+        List<Topping> toppings = new ArrayList<>();
+
             try {
                 System.out.println("Select your crust:");
                 System.out.println("Thin|Regular|Thick|Cauliflower");
@@ -110,7 +113,7 @@ public class UserInterface {
                 System.out.println("Any Toppings?");
                 System.out.println("Yes/No");
                 if (scanner.nextLine().equalsIgnoreCase("yes")) {
-                    displayToppingScreen(size);
+                    displayToppingScreen(size, toppings);
                 }
 
                 System.out.println("Would you like stuffed crust?");
@@ -119,7 +122,14 @@ public class UserInterface {
 
                 String name = size + "\" " + crust + " Crust";
 
-                currentOrder.addProduct(new Pizza(name, size, crust, stuffedCrust));
+                Pizza pizza = new Pizza(name, size, crust, stuffedCrust);
+                if (!toppings.isEmpty()){
+                    for (Topping topping : toppings) {
+                        pizza.addTopping(topping);
+                    }
+                }
+
+                currentOrder.addProduct(pizza);
             }
             catch (Exception e){
                 System.err.println("Something Went Wrong!");
@@ -156,9 +166,7 @@ public class UserInterface {
     // Users can add any amount of toppings to their pizza
     // Premium toppings display a price based on pizza size.
     // After selecting a premium topping the customer will be asked if they want extra for an added cost
-    public void displayToppingScreen(int size){
-        List<Topping> toppings = new ArrayList<>();
-
+    public void displayToppingScreen(int size, List<Topping> toppings){
         boolean condition = true;
 
         while (condition){
