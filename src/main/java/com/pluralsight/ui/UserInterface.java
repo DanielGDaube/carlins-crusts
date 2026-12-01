@@ -171,7 +171,7 @@ public class UserInterface {
             if (!currentOrder.getProducts().isEmpty()) {
                 System.out.println("----Current Order----");
                 for (Product product : currentOrder.getProducts()) {
-                    System.out.println(product);
+                    System.out.print(product);
                 }
                 System.out.println("Your total is $" + currentOrder.getTotal());
 

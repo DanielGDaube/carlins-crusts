@@ -1,5 +1,6 @@
 package com.pluralsight.models.products;
 
+import com.pluralsight.models.toppings.Sauce;
 import com.pluralsight.models.toppings.Topping;
 
 import java.math.BigDecimal;
@@ -73,5 +74,25 @@ public class Pizza extends Product {
         }
 
         return total;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder pizzaString = new StringBuilder();
+
+        pizzaString.append(size).append("\" ");
+        if (stuffedCrust){
+            pizzaString.append("Stuffed ");
+        }
+        pizzaString.append(crust).append(" crust");
+        if (!toppings.isEmpty()){
+            pizzaString.append("\n Toppings: ");
+            for (Topping topping : toppings) {
+                pizzaString.append(topping).append(" ");
+                }
+            }
+        pizzaString.append("\n$").append(getTotal());
+
+        return pizzaString.toString();
     }
 }

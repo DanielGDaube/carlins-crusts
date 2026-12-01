@@ -4,6 +4,8 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.LocalTime;
 
 public class ReceiptWriter {
     // 1 private field
@@ -25,7 +27,11 @@ public class ReceiptWriter {
 
         BufferedWriter receiptWriter = new BufferedWriter(new FileWriter(file));
 
+        receiptWriter.write("Order Placed On " + LocalDate.now() + " " + LocalTime.now() + "\n");
         receiptWriter.write(currentOrder.getProducts().toString());
+        receiptWriter.write("\nYour Total Is: $");
+        receiptWriter.write(currentOrder.getTotal().toString());
+        receiptWriter.write("\nThank You For Choosing Carlin's Crusts");
 
         receiptWriter.close();
     }
