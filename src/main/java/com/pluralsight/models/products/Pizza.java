@@ -8,19 +8,21 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Pizza extends Product {
-    // 4 private fields
+    // 5 private fields
     private int size;
     private String crust;
     private boolean stuffedCrust;
+    private boolean signature;
     private List<Topping> toppings;
 
-    // 4 parameter constructor calling Product super constructor
+    // 5 parameter constructor calling Product super constructor
     // Initializes the toppings list
-    public Pizza(String name, int size, String crust, boolean stuffedCrust) {
+    public Pizza(String name, int size, String crust, boolean stuffedCrust, boolean signature) {
         super(name);
         this.size = size;
         this.crust = crust;
         this.stuffedCrust = stuffedCrust;
+        this.signature = signature;
         this.toppings = new ArrayList<>();
     }
 
@@ -53,6 +55,13 @@ public class Pizza extends Product {
         return this;
     }
 
+    public boolean isSignature() {return signature;}
+
+    public Pizza setSignature(boolean signature) {
+        this.signature = signature;
+        return this;
+    }
+
     // Adds a new topping to the pizza
     public void addTopping(Topping topping){
         toppings.add(topping);
@@ -80,6 +89,9 @@ public class Pizza extends Product {
     public String toString() {
         StringBuilder pizzaString = new StringBuilder();
 
+        if (signature){
+            pizzaString.append(getName()).append("\n");
+        }
         pizzaString.append(size).append("\" ");
         if (stuffedCrust){
             pizzaString.append("Stuffed ");

@@ -119,6 +119,24 @@ public class UserInterface {
 
         while (condition) {
             try {
+                System.out.println("1) Build Your Own 2) Signature Pizzas");
+                System.out.println("0) Cancel");
+
+                switch (scanner.nextLine().trim()){
+                    case "1" ->{}
+                    case "2" -> {
+                        displaySignaturePizzaScreen();
+                        condition = false;
+                    }
+                    case "0" -> {
+                        return;
+                    }
+                    default -> {
+                        System.err.println("Invalid Input!");
+                        continue;
+                    }
+                }
+
                 System.out.println("Select your crust:");
                 System.out.println("1) Thin 2) Regular 3) Thick 4) Cauliflower");
                 System.out.println("0) Cancel");
@@ -189,7 +207,7 @@ public class UserInterface {
 
                 String name = size + "\" " + crust + " Crust";
 
-                Pizza pizza = new Pizza(name, size, crust, stuffedCrust);
+                Pizza pizza = new Pizza(name, size, crust, stuffedCrust,false);
                 if (!toppings.isEmpty()) {
                     for (Topping topping : toppings) {
                         pizza.addTopping(topping);
@@ -198,6 +216,35 @@ public class UserInterface {
 
                 currentOrder.addProduct(pizza);
                 condition = false;
+            } catch (Exception e) {
+                System.err.println("Something Went Wrong!");
+            }
+        }
+    }
+
+    public void displaySignaturePizzaScreen(){
+        while (true) {
+            try {
+                menuLoader.loadPizzas();
+
+                System.out.println("----Signature Pizzas----");
+                Pizza pizza = displayMenuList(menuLoader.getSignaturePizzas());
+
+                System.out.println("Would you like to edit?");
+                System.out.println("1) Edit 2) Continue");
+
+                switch (scanner.nextLine().trim()) {
+                    case "1" -> displayPizzaEditScreen(pizza);
+                    case "2" -> {}
+                    default -> {
+                        System.err.println("Invalid Input!");
+                        continue;
+                    }
+                }
+
+                currentOrder.getProducts().add(pizza);
+                System.out.println(pizza + " has been added");
+                break;
             } catch (Exception e) {
                 System.err.println("Something Went Wrong!");
             }
@@ -222,7 +269,10 @@ public class UserInterface {
                 case "0" -> {
                     return;
                 }
-                default -> System.err.println("Invalid Input!");
+                default ->{
+                    System.err.println("Invalid Input!");
+                    continue;
+                }
             }
 
             System.out.println("What drink?");
@@ -236,11 +286,15 @@ public class UserInterface {
                 case "0" -> {
                     return;
                 }
-                default -> System.err.println("Invalid Input!");
+                default -> {
+                    System.err.println("Invalid Input!");
+                    continue;
+                }
             }
 
             currentOrder.addProduct(new Drink(name, size));
             System.out.println("You have added a drink");
+            break;
         }
     }
 
@@ -295,18 +349,10 @@ public class UserInterface {
     // Asks the user what they would like to edit about the item
     public void displayEditScreen(){
         if (!currentOrder.getProducts().isEmpty()) {
-            while (true) {
                 try {
 
                     System.out.println("Select an item to edit");
-                    int input = displayMenuList(currentOrder.getProducts());
-                    scanner.nextLine();
-
-                    if (input == 0) {
-                        break;
-                    }
-
-                    Product editProduct = currentOrder.getProducts().get(input - 1);
+                    Product editProduct = displayMenuList(currentOrder.getProducts());
 
                     boolean condition = true;
 
@@ -341,7 +387,6 @@ public class UserInterface {
                 } catch (Exception e) {
                     System.err.println("Something Went Wrong!");
                 }
-            }
         }
         else {
             System.out.println("There are no items in the order");
@@ -409,9 +454,7 @@ public class UserInterface {
     // Premium toppings display a price based on pizza size.
     // After selecting a premium topping the customer will be asked if they want extra for an added cost
     public void displayToppingScreen(int size, List<Topping> toppings){
-        boolean condition = true;
-
-        while (condition){
+        while (true){
             try {
                 if (!toppings.isEmpty()){
                     System.out.println("Current Toppings");
@@ -426,45 +469,33 @@ public class UserInterface {
                 switch (scanner.nextLine().trim()){
                     case "1" -> {
                         // Displays the regular topping options, 0 returns to the topping screen options
-                        while (true) {
                             menuLoader.loadRegularToppings();
 
                             System.out.println("----Regular Toppings----");
-                            int input = displayMenuList(menuLoader.getRegularToppings());
-                            scanner.nextLine();
+                            Topping topping = displayMenuList(menuLoader.getRegularToppings());
 
-                            if (input == 0) {
+                            if (topping == null){
                                 break;
-                            } else if (input < 0 || input > menuLoader.getRegularToppings().size()) {
-                                System.err.println("Invalid Input");
-                                continue;
                             }
-
-                            Topping topping = menuLoader.getRegularToppings().get(input - 1);
 
                             toppings.add(topping);
                             System.out.println(topping + " has been added");
-                        }
                     }
                     case "2" -> {
                         // Displays the premium topping options and related cost, 0 returns to the topping screen options
-                        while (true) {
+                        boolean condition = true;
+
+                        while (condition){
                             menuLoader.loadPremiumToppings();
 
                             System.out.println("----Premium Toppings----");
                             System.out.println("$" + menuLoader.getMeat().getTotal(size) + " each for meats and $"
                                     + menuLoader.getCheese().getTotal(size) + " each for cheese");
-                            int input = displayMenuList(menuLoader.getPremiumToppings());
-                            scanner.nextLine();
+                            Topping topping = displayMenuList(menuLoader.getPremiumToppings());
 
-                            if (input == 0) {
+                            if (topping == null){
                                 break;
-                            } else if (input < 0 || input > menuLoader.getPremiumToppings().size()) {
-                                System.err.println("Invalid Input");
-                                continue;
                             }
-
-                            Topping topping = menuLoader.getPremiumToppings().get(input - 1);
 
                             // Sets extra to true to calculate the extra cost so it can be displayed, then sets extra back to false
                             ((PremiumTopping) topping).setExtra(true);
@@ -490,32 +521,27 @@ public class UserInterface {
 
                             toppings.add(topping);
                             System.out.println(topping + " has been added");
-                        }
+                            condition = false;
+                            }
                     }
                     case "3" -> {
                         // Displays the sauce options, 0 returns to the topping screen options
-                        while (true) {
                             menuLoader.loadSauces();
 
                             System.out.println("----Sauces----");
-                            int input = displayMenuList(menuLoader.getSauces());
-                            scanner.nextLine();
+                            Topping topping = displayMenuList(menuLoader.getSauces());
 
-                            if (input == 0) {
+                            if (topping == null){
                                 break;
-                            } else if (input < 0 || input > menuLoader.getSauces().size()) {
-                                System.err.println("Invalid Input");
-                                continue;
                             }
-
-                            Topping topping = menuLoader.getSauces().get(input - 1);
 
                             toppings.add(topping);
                             System.out.println(topping + " has been added");
-                        }
                     }
                     case "4" -> displayToppingEditScreen(toppings); // Displays the topping edit options
-                    case "0" -> condition = false;
+                    case "0" -> {
+                        return;
+                    }
                     default -> System.err.println("Invalid input");
                 }
 
@@ -529,25 +555,16 @@ public class UserInterface {
     // Lets the user remove toppings and change the extra choice for premium toppings
     public void displayToppingEditScreen(List<Topping> toppings){
         if (!toppings.isEmpty()) {
+            boolean condition = true;
 
-            while (true) {
-
+            while (condition) {
                 System.out.println("Select a topping to edit");
-                int input = displayMenuList(toppings);
-                scanner.nextLine();
+                Topping editTopping = displayMenuList(toppings);
 
-                if (input == 0) {
+                if (editTopping == null){
                     break;
-                } else if (input < 0 || input > toppings.size()) {
-                    System.err.println("Invalid Input");
-                    continue;
                 }
 
-                Topping editTopping = toppings.get(input - 1);
-
-                boolean condition = true;
-
-                while (condition) {
                     System.out.println("What would you like to do?");
                     System.out.println("1) Remove Topping");
                     if (editTopping instanceof PremiumTopping) { // Only premium toppings can be edited
@@ -569,19 +586,36 @@ public class UserInterface {
                         case "0" -> condition = false;
                     }
                 }
-            }
         }
         else {
             System.out.println("No toppings available to edit");
         }
     }
 
-    public <T> int displayMenuList(List<T> list){
-        for (int i = 0; i < list.size(); i++) {
-            System.out.print(i + 1 + ") " + list.get(i) + " ");
-        }
-        System.out.println("\n0) Go Back");
+    public <T> T displayMenuList(List<T> list){
+        T item = null;
 
-        return scanner.nextInt();
+        if (!list.isEmpty()) {
+            while (true) {
+                for (int i = 0; i < list.size(); i++) {
+                    System.out.print(i + 1 + ") " + list.get(i) + " ");
+                }
+                System.out.println("\n0) Go Back");
+
+                String input = scanner.nextLine().trim();
+                int index = Integer.parseInt(input);
+
+                if (input.equals("0")) {
+                    break;
+                } else if (!(index >= 0) || !(index <= list.size())){
+                    System.err.println("Invalid Input");
+                    continue;
+                }
+
+                item = list.get(index - 1);
+                break;
+            }
+        }
+        return item;
     }
 }
