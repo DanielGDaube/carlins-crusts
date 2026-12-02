@@ -248,10 +248,11 @@ public class UserInterface {
                                 condition = false;
                             }
                             else {
-                                System.out.println("Invalid Input");
+                                System.err.println("Invalid Input");
                             }
                         }
                         case "0" -> condition = false;
+                        default -> System.err.println("Invalid input");
                     }
                 }
             }
@@ -282,6 +283,7 @@ public class UserInterface {
                     ((Drink) editProduct).setName(scanner.nextLine());
                 }
                 case "0" -> condition = false;
+                default -> System.err.println("Invalid input");
             }
         }
     }
@@ -310,6 +312,7 @@ public class UserInterface {
                 case "3" -> ((Pizza) editProduct).setStuffedCrust(!((Pizza) editProduct).isStuffedCrust());
                 case "4" -> displayToppingScreen(((Pizza) editProduct).getSize(), ((Pizza) editProduct).getToppings());
                 case "0" -> condition = false;
+                default -> System.err.println("Invalid input");
             }
         }
     }
@@ -472,7 +475,7 @@ public class UserInterface {
                         }
                     }
                     case "0" -> condition = false;
-                    default -> System.out.println("Invalid Input");
+                    default -> System.err.println("Invalid input");
                 }
 
             }
