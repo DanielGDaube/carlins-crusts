@@ -51,7 +51,7 @@ public class UserInterface {
             try {
                 System.out.println("1) New Order\n0) Exit");
 
-                switch (scanner.nextLine()) {
+                switch (scanner.nextLine().trim()) {
                     case "1" -> displayOrderScreen();
                     case "0" -> condition = false;
                     default -> System.err.println("Invalid input");
@@ -81,7 +81,7 @@ public class UserInterface {
                 System.out.println("3) Add Garlic Knots $1.50\n4) Checkout");
                 System.out.println("5) Edit Item\n0) Cancel Order");
 
-                switch (scanner.nextLine()) {
+                switch (scanner.nextLine().trim()) {
                     case "1" -> displayPizzaScreen();
                     case "2" -> displayDrinkScreen();
                     case "3" -> {
@@ -123,7 +123,7 @@ public class UserInterface {
                 System.out.println("1) Thin 2) Regular 3) Thick 4) Cauliflower");
                 System.out.println("0) Cancel");
 
-                switch (scanner.nextLine()){
+                switch (scanner.nextLine().trim()){
                     case "1" -> crust = "Thin";
                     case "2" -> crust = "Regular";
                     case "3" -> crust = "Thick";
@@ -141,7 +141,7 @@ public class UserInterface {
                 System.out.println("1) 8\" $8.50 2) 12\" $12.00 3) 16\" $16.50");
                 System.out.println("0) Cancel");
 
-                switch (scanner.nextLine()){
+                switch (scanner.nextLine().trim()){
                     case "1" -> size = 8;
                     case "2" -> size = 12;
                     case "3" -> size = 16;
@@ -158,7 +158,7 @@ public class UserInterface {
                 System.out.println("1) Yes 2) No");
                 System.out.println("0) Cancel");
 
-                switch (scanner.nextLine()){
+                switch (scanner.nextLine().trim()){
                     case "1" -> displayToppingScreen(size, toppings);
                     case "2" ->{}
                     case "0" -> {
@@ -175,7 +175,7 @@ public class UserInterface {
                 System.out.println("0) Cancel");
                 boolean stuffedCrust = false;
 
-                switch (scanner.nextLine()){
+                switch (scanner.nextLine().trim()){
                     case "1" -> stuffedCrust = true;
                     case "2" ->{}
                     case "0" -> {
@@ -215,7 +215,7 @@ public class UserInterface {
             System.out.println("1) Small $2.00 2) Medium $2.50 3) Large $3.00");
             System.out.println("0) Cancel");
 
-            switch (scanner.nextLine()) {
+            switch (scanner.nextLine().trim()) {
                 case "1" -> size = 1;
                 case "2" -> size = 2;
                 case "3" -> size = 3;
@@ -229,7 +229,7 @@ public class UserInterface {
             System.out.println("1) Cola 2) Lemonade 3) Iced Tea");
             System.out.println("0) Cancel");
 
-            switch (scanner.nextLine()) {
+            switch (scanner.nextLine().trim()) {
                 case "1" -> name = "Cola";
                 case "2" -> name = "Lemonade";
                 case "3" -> name = "Iced Tea";
@@ -262,7 +262,7 @@ public class UserInterface {
                     System.out.println("Would you like to proceed with checkout?");
                     System.out.println("Yes) checkout  No) return to menu");
 
-                    switch (scanner.nextLine().toLowerCase()){
+                    switch (scanner.nextLine().toLowerCase().trim()){
                         case "yes" ->{
                             ReceiptWriter receiptWriter = new ReceiptWriter(currentOrder);
 
@@ -323,7 +323,7 @@ public class UserInterface {
                         }
                         System.out.println("0) Go Back");
 
-                        switch (scanner.nextLine()) {
+                        switch (scanner.nextLine().trim()) {
                             case "1" -> { // Removes the product
                                 currentOrder.removeProduct(editProduct);
                                 condition = false;
@@ -360,7 +360,7 @@ public class UserInterface {
         while (condition) {
             System.out.println("1) Change Size\n2) Change Drink\n0) Go Back");
 
-            switch (scanner.nextLine()) {
+            switch (scanner.nextLine().trim()) {
                 case "1" -> {
                     System.out.println("What size would you like?");
                     System.out.println("1) Small\n2) Medium\n3) Large");
@@ -386,12 +386,12 @@ public class UserInterface {
         while (condition) {
             System.out.println("1) Change Crust\n2) Change Size\n3) Change Stuffed Crust\n4) Edit Toppings\n0) Go Back");
 
-            switch (scanner.nextLine()) {
+            switch (scanner.nextLine().trim()) {
                 case "1" -> {
                     System.out.println("What Crust?");
                     System.out.println("Thin|Regular|Thick|Cauliflower");
 
-                    ((Pizza) editProduct).setCrust(scanner.nextLine());
+                    ((Pizza) editProduct).setCrust(scanner.nextLine().trim());
                 }
                 case "2" -> {
                     System.out.println("What Size?");
@@ -428,7 +428,7 @@ public class UserInterface {
                 System.out.println();
                 System.out.println("1) Regular Toppings\n2) Premium Toppings\n3) Sauces\n4) Edit Toppings\n0) Go Back");
 
-                switch (scanner.nextLine()){
+                switch (scanner.nextLine().trim()){
                     case "1" -> {
                         // Displays the regular topping options, 0 returns to the topping screen options
                         while (true) {
@@ -559,7 +559,7 @@ public class UserInterface {
                     }
                     System.out.println("0) Go Back");
 
-                    switch (scanner.nextLine()) {
+                    switch (scanner.nextLine().trim()) {
                         case "1" -> { // Removes the topping
                             toppings.remove(editTopping);
                             System.out.println(editTopping.getName() + " removed");
