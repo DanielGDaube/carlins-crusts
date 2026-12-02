@@ -170,29 +170,38 @@ public class UserInterface {
     // Selecting yes returns to the main menu and writes a receipt
     public void displayCheckoutScreen(){
         if (!currentOrder.getProducts().isEmpty()) {
-            try {
-                System.out.println("----Current Order----");
-                for (Product product : currentOrder.getProducts()) {
-                    System.out.print(product);
+            boolean condition = true;
+
+            while (condition) {
+                try {
+                    System.out.println("----Current Order----");
+                    for (Product product : currentOrder.getProducts()) {
+                        System.out.print(product);
+                    }
+                    System.out.println("Your total is $" + currentOrder.getTotal());
+
+                    System.out.println("Would you like to proceed with checkout?");
+                    System.out.println("Yes) checkout  No) return to menu");
+
+                    switch (scanner.nextLine().toLowerCase()){
+                        case "yes" ->{
+                            ReceiptWriter receiptWriter = new ReceiptWriter(currentOrder);
+
+                            // Uses the current date and time to create the receipt file name
+                            String fileName = LocalDateTime.now().format(DATETIME_FMT);
+                            fileName = fileName + ".txt";
+
+                            receiptWriter.writeReceipt(fileName);
+
+                            currentOrder = new Order();
+                            condition = false;
+                        }
+                        case "no" -> condition = false;
+                        default -> System.err.println("Invalid Input");
+                    }
+                } catch (Exception e) {
+                    System.err.println("Something Went Wrong!");
                 }
-                System.out.println("Your total is $" + currentOrder.getTotal());
-
-                System.out.println("Would you like to proceed with checkout?");
-                System.out.println("Yes) checkout  No) return to menu");
-
-                if (scanner.nextLine().equalsIgnoreCase("yes")) {
-                    ReceiptWriter receiptWriter = new ReceiptWriter(currentOrder);
-
-                    // Uses the current date and time to create the receipt file name
-                    String fileName = LocalDateTime.now().format(DATETIME_FMT);
-                    fileName = fileName + ".txt";
-
-                    receiptWriter.writeReceipt(fileName);
-
-                    currentOrder = new Order();
-                }
-            } catch (Exception e) {
-                System.err.println("Something Went Wrong!");
             }
         }
         else {
