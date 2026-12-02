@@ -1,4 +1,4 @@
-package com.pluralsight;
+package com.pluralsight.models;
 
 import com.pluralsight.models.products.Product;
 
@@ -6,7 +6,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Order implements Purchasable{
+public class Order implements Purchasable {
     // 1 private field
     private List<Product> products;
 

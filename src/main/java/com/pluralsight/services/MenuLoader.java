@@ -1,4 +1,4 @@
-package com.pluralsight;
+package com.pluralsight.services;
 
 import com.pluralsight.models.products.GarlicKnots;
 import com.pluralsight.models.products.Pizza;

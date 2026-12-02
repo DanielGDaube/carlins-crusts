@@ -1,5 +1,6 @@
 package com.pluralsight;
 
+import com.pluralsight.models.Order;
 import com.pluralsight.ui.UserInterface;
 
 public class Main {

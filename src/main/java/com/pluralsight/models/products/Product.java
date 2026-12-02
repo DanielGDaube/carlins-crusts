@@ -1,6 +1,6 @@
 package com.pluralsight.models.products;
 
-import com.pluralsight.Purchasable;
+import com.pluralsight.models.Purchasable;
 
 import java.math.BigDecimal;
 

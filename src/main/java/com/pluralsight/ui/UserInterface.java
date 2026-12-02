@@ -1,8 +1,8 @@
 package com.pluralsight.ui;
 
-import com.pluralsight.MenuLoader;
-import com.pluralsight.Order;
-import com.pluralsight.ReceiptWriter;
+import com.pluralsight.services.MenuLoader;
+import com.pluralsight.models.Order;
+import com.pluralsight.services.ReceiptWriter;
 import com.pluralsight.models.products.Drink;
 import com.pluralsight.models.products.GarlicKnots;
 import com.pluralsight.models.products.Pizza;
