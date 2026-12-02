@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Scanner;
 
 public class UserInterface {
-    private static Scanner scanner = new Scanner(System.in);
+    private static final Scanner scanner = new Scanner(System.in);
 
     private static final String DATETIME_PATTERN = "yyyyMMdd-HHmmss";
 
@@ -90,7 +90,9 @@ public class UserInterface {
                     }
                     case "4" -> {
                         displayCheckoutScreen();
-                        condition = false;
+                        if (currentOrder.getProducts().isEmpty()){
+                            condition = false;
+                        }
                     }
                     case "5" -> displayEditScreen();
                     case "0" -> {
@@ -163,6 +165,9 @@ public class UserInterface {
         System.out.println("You have added a drink");
     }
 
+    // Displays current items in the order and total cost
+    // User can choose to check out or return to the menu
+    // Selecting yes returns to the main menu and writes a receipt
     public void displayCheckoutScreen(){
         if (!currentOrder.getProducts().isEmpty()) {
             try {
@@ -178,10 +183,13 @@ public class UserInterface {
                 if (scanner.nextLine().equalsIgnoreCase("yes")) {
                     ReceiptWriter receiptWriter = new ReceiptWriter(currentOrder);
 
+                    // Uses the current date and time to create the receipt file name
                     String fileName = LocalDateTime.now().format(DATETIME_FMT);
                     fileName = fileName + ".txt";
 
                     receiptWriter.writeReceipt(fileName);
+
+                    currentOrder = new Order();
                 }
             } catch (Exception e) {
                 System.err.println("Something Went Wrong!");
