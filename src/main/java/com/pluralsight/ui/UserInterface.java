@@ -229,58 +229,27 @@ public class UserInterface {
                 while (condition) {
                     System.out.println("What would you like to do?");
                     System.out.println("1) Remove Item");
-                    if (!(editProduct instanceof GarlicKnots)) {
+                    if (!(editProduct instanceof GarlicKnots)) { // Does not display edit option for garlic knots as they cannot be edited
                         System.out.println("2) Edit Item");
                     }
                     System.out.println("0) Go Back");
 
                     switch (scanner.nextLine()) {
-                        case "1" -> {
+                        case "1" -> { // Removes the product
                             currentOrder.removeProduct(editProduct);
                             condition = false;
                         }
-                        case "2" -> {
+                        case "2" -> { // Displays related edit screen for the selected product, reads as invalid input for garlic knots
                             if (editProduct instanceof Drink) {
-                                System.out.println("1) Change Size\n2) Change Drink");
-
-                                switch (scanner.nextLine()) {
-                                    case "1" -> {
-                                        System.out.println("What size would you like?");
-                                        System.out.println("1) Small\n2) Medium\n3) Large");
-
-
-                                        ((Drink) editProduct).setSize(scanner.nextInt());
-                                        scanner.nextLine();
-                                    }
-                                    case "2" -> {
-                                        System.out.println("What drink would you like?");
-                                        ((Drink) editProduct).setName(scanner.nextLine());
-                                    }
-                                }
+                                displayDrinkEditScreen(editProduct);
+                                condition = false;
                             } else if (editProduct instanceof Pizza) {
-                                System.out.println("1) Change Crust\n2) Change Size\n3) Change Stuffed Crust\n4) Edit Toppings");
-
-                                switch (scanner.nextLine()) {
-                                    case "1" -> {
-                                        System.out.println("What Crust?");
-                                        System.out.println("Thin|Regular|Thick|Cauliflower");
-
-                                        ((Pizza) editProduct).setCrust(scanner.nextLine());
-                                    }
-                                    case "2" -> {
-                                        System.out.println("What Size?");
-                                        System.out.println("8\" $8.50|12\" $12.00|16\" $16.50");
-
-                                        ((Pizza) editProduct).setSize(scanner.nextInt());
-                                        scanner.nextLine();
-                                    }
-                                    case "3" ->
-                                            ((Pizza) editProduct).setStuffedCrust(!((Pizza) editProduct).isStuffedCrust());
-                                    case "4" ->
-                                            displayToppingScreen(((Pizza) editProduct).getSize(), ((Pizza) editProduct).getToppings());
-                                }
+                                displayPizzaEditScreen(editProduct);
+                                condition = false;
                             }
-                            condition = false;
+                            else {
+                                System.out.println("Invalid Input");
+                            }
                         }
                         case "0" -> condition = false;
                     }
@@ -288,6 +257,59 @@ public class UserInterface {
             }
             catch (Exception e){
                 System.err.println("Something Went Wrong!");
+            }
+        }
+    }
+
+    // Gives the user the option to change the size or type of their drink
+    public void displayDrinkEditScreen(Product editProduct){
+        boolean condition = true;
+
+        while (condition) {
+            System.out.println("1) Change Size\n2) Change Drink\n0) Go Back");
+
+            switch (scanner.nextLine()) {
+                case "1" -> {
+                    System.out.println("What size would you like?");
+                    System.out.println("1) Small\n2) Medium\n3) Large");
+
+
+                    ((Drink) editProduct).setSize(scanner.nextInt());
+                    scanner.nextLine();
+                }
+                case "2" -> {
+                    System.out.println("What drink would you like?");
+                    ((Drink) editProduct).setName(scanner.nextLine());
+                }
+                case "0" -> condition = false;
+            }
+        }
+    }
+
+    // Gives the user the options to change crust, size, stuffed crust choice, and toppings on their pizza
+    public void displayPizzaEditScreen(Product editProduct){
+        boolean condition = true;
+
+        while (condition) {
+            System.out.println("1) Change Crust\n2) Change Size\n3) Change Stuffed Crust\n4) Edit Toppings\n0) Go Back");
+
+            switch (scanner.nextLine()) {
+                case "1" -> {
+                    System.out.println("What Crust?");
+                    System.out.println("Thin|Regular|Thick|Cauliflower");
+
+                    ((Pizza) editProduct).setCrust(scanner.nextLine());
+                }
+                case "2" -> {
+                    System.out.println("What Size?");
+                    System.out.println("8\" $8.50|12\" $12.00|16\" $16.50");
+
+                    ((Pizza) editProduct).setSize(scanner.nextInt());
+                    scanner.nextLine();
+                }
+                case "3" -> ((Pizza) editProduct).setStuffedCrust(!((Pizza) editProduct).isStuffedCrust());
+                case "4" -> displayToppingScreen(((Pizza) editProduct).getSize(), ((Pizza) editProduct).getToppings());
+                case "0" -> condition = false;
             }
         }
     }
