@@ -113,88 +113,134 @@ public class UserInterface {
     // Choosing to add toppings calls displayToppingScreen()
     public void displayPizzaScreen(){
         List<Topping> toppings = new ArrayList<>();
+        boolean condition = true;
+        String crust = "";
+        int size;
 
+        while (condition) {
             try {
                 System.out.println("Select your crust:");
-                System.out.println("Thin|Regular|Thick|Cauliflower");
-                String crust = scanner.nextLine();
+                System.out.println("1) Thin 2) Regular 3) Thick 4) Cauliflower");
+                System.out.println("0) Cancel");
+
+                switch (scanner.nextLine()){
+                    case "1" -> crust = "Thin";
+                    case "2" -> crust = "Regular";
+                    case "3" -> crust = "Thick";
+                    case "4" -> crust = "Cauliflower";
+                    case "0" -> {
+                        return;
+                    }
+                    default -> {
+                        System.err.println("Invalid Input!");
+                        continue;
+                    }
+                }
 
                 System.out.println("Pizza size:");
-                System.out.println("8\" $8.50|12\" $12.00|16\" $16.50");
-                int size = scanner.nextInt();
-                scanner.nextLine();
+                System.out.println("1) 8\" $8.50 2) 12\" $12.00 3) 16\" $16.50");
+                System.out.println("0) Cancel");
+
+                switch (scanner.nextLine()){
+                    case "1" -> size = 8;
+                    case "2" -> size = 12;
+                    case "3" -> size = 16;
+                    case "0" -> {
+                        return;
+                    }
+                    default -> {
+                        System.err.println("Invalid Input!");
+                        continue;
+                    }
+                }
 
                 System.out.println("Any Toppings?");
-                System.out.println("Yes/No");
-                if (scanner.nextLine().equalsIgnoreCase("yes")) {
-                    displayToppingScreen(size, toppings);
+                System.out.println("1) Yes 2) No");
+                System.out.println("0) Cancel");
+
+                switch (scanner.nextLine()){
+                    case "1" -> displayToppingScreen(size, toppings);
+                    case "2" ->{}
+                    case "0" -> {
+                        return;
+                    }
+                    default -> {
+                        System.err.println("Invalid Input!");
+                        continue;
+                    }
                 }
 
                 System.out.println("Would you like stuffed crust?");
-                System.out.println("Yes/No");
-                boolean stuffedCrust = scanner.nextLine().equalsIgnoreCase("yes");
+                System.out.println("1) Yes 2) No");
+                System.out.println("0) Cancel");
+                boolean stuffedCrust = false;
+
+                switch (scanner.nextLine()){
+                    case "1" -> stuffedCrust = true;
+                    case "2" ->{}
+                    case "0" -> {
+                        return;
+                    }
+                    default -> {
+                        System.err.println("Invalid Input!");
+                        continue;
+                    }
+                }
 
                 String name = size + "\" " + crust + " Crust";
 
                 Pizza pizza = new Pizza(name, size, crust, stuffedCrust);
-                if (!toppings.isEmpty()){
+                if (!toppings.isEmpty()) {
                     for (Topping topping : toppings) {
                         pizza.addTopping(topping);
                     }
                 }
 
                 currentOrder.addProduct(pizza);
-            }
-            catch (Exception e){
+                condition = false;
+            } catch (Exception e) {
                 System.err.println("Something Went Wrong!");
             }
+        }
     }
 
     // Displays screen to add new drinks to the order
     // User selects size and drink
     public void displayDrinkScreen(){
-        boolean condition = true;
         int size = 0;
         String name = "";
 
-        while (condition) {
+        while (true) {
             System.out.println("What size?");
-            System.out.println("1) Small $2.00|2) Medium $2.50|3) Large $3.00");
+            System.out.println("1) Small $2.00 2) Medium $2.50 3) Large $3.00");
             System.out.println("0) Cancel");
 
-            switch (scanner.nextLine()){
+            switch (scanner.nextLine()) {
                 case "1" -> size = 1;
                 case "2" -> size = 2;
                 case "3" -> size = 3;
                 case "0" -> {
                     return;
                 }
-                default -> {
-                    System.err.println("Invalid Input!");
-                    continue;
-                }
+                default -> System.err.println("Invalid Input!");
             }
 
             System.out.println("What drink?");
-            System.out.println("1) Cola|2) Lemonade|3) Iced Tea");
+            System.out.println("1) Cola 2) Lemonade 3) Iced Tea");
             System.out.println("0) Cancel");
 
-            switch (scanner.nextLine()){
+            switch (scanner.nextLine()) {
                 case "1" -> name = "Cola";
                 case "2" -> name = "Lemonade";
                 case "3" -> name = "Iced Tea";
                 case "0" -> {
                     return;
                 }
-                default -> {
-                    System.err.println("Invalid Input!");
-                    continue;
-                }
+                default -> System.err.println("Invalid Input!");
             }
 
             currentOrder.addProduct(new Drink(name, size));
             System.out.println("You have added a drink");
-            condition = false;
         }
     }
 
