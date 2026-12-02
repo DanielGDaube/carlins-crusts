@@ -601,12 +601,14 @@ public class UserInterface {
         }
     }
 
+    // Takes in a list and displays the items within it with numbers
+    // User can select an item by entering the matching number
     public <T> T displayMenuList(List<T> list, String menuType, int pizzaSize){
         T item = null;
 
         if (!list.isEmpty()) {
             while (true) {
-                switch (menuType){
+                switch (menuType){ // Prints the matching header for the list being displayed
                     case "itemEdit" -> System.out.println("Select an item to edit");
                     case "toppingEdit" -> System.out.println("Select a topping to edit");
                     case "regularToppings" -> System.out.println("----Regular Toppings----");
@@ -626,7 +628,7 @@ public class UserInterface {
                 System.out.println("\n0) Go Back");
 
                 String input = scanner.nextLine().trim();
-                if (input.matches("[^0-9]") || input.isEmpty()){
+                if (input.matches("[^0-9]") || input.isEmpty()){ // Makes sure the input is a number
                     System.err.println("Invalid Input");
                     continue;
                 }
@@ -635,7 +637,7 @@ public class UserInterface {
 
                 if (input.equals("0")) {
                     break;
-                } else if (!(index >= 0) || !(index <= list.size())){
+                } else if (!(index >= 0) || !(index <= list.size())){ // Makes sure the input is within index range
                     System.err.println("Invalid Input");
                     continue;
                 }
