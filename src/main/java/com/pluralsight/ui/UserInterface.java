@@ -89,22 +89,10 @@ public class UserInterface {
                         System.out.println("You have added Garlic Knots");
                     }
                     case "4" -> {
-                        if (!currentOrder.getProducts().isEmpty()) {
                         displayCheckoutScreen();
                         condition = false;
-                        }
-                        else {
-                            System.out.println("There are no items in the order");
-                        }
                     }
-                    case "5" -> {
-                        if (!currentOrder.getProducts().isEmpty()) {
-                            displayEditScreen();
-                        }
-                        else {
-                            System.out.println("There are no items in the order");
-                        }
-                    }
+                    case "5" -> displayEditScreen();
                     case "0" -> {
                         currentOrder = new Order();
                         condition = false;
@@ -176,7 +164,8 @@ public class UserInterface {
     }
 
     public void displayCheckoutScreen(){
-        try {
+        if (!currentOrder.getProducts().isEmpty()) {
+            try {
                 System.out.println("----Current Order----");
                 for (Product product : currentOrder.getProducts()) {
                     System.out.print(product);
@@ -194,9 +183,12 @@ public class UserInterface {
 
                     receiptWriter.writeReceipt(fileName);
                 }
+            } catch (Exception e) {
+                System.err.println("Something Went Wrong!");
+            }
         }
-        catch (Exception e){
-            System.err.println("Something Went Wrong!");
+        else {
+            System.out.println("There are no items in the order");
         }
     }
 
@@ -206,59 +198,62 @@ public class UserInterface {
     // Garlic Knots cannot be edited
     // Asks the user what they would like to edit about the item
     public void displayEditScreen(){
-        while (true){
-            try {
+        if (!currentOrder.getProducts().isEmpty()) {
+            while (true) {
+                try {
 
-                System.out.println("Select an item to edit");
-                for (int i = 0; i < currentOrder.getProducts().size(); i++) {
-                    System.out.print(i + 1 + ") " + currentOrder.getProducts().get(i));
-                }
-                System.out.println("\n0) Go Back");
-
-                int input = scanner.nextInt();
-                scanner.nextLine();
-
-                if (input == 0) {
-                    break;
-                }
-
-                Product editProduct = currentOrder.getProducts().get(input - 1);
-
-                boolean condition = true;
-
-                while (condition) {
-                    System.out.println("What would you like to do?");
-                    System.out.println("1) Remove Item");
-                    if (!(editProduct instanceof GarlicKnots)) { // Does not display edit option for garlic knots as they cannot be edited
-                        System.out.println("2) Edit Item");
+                    System.out.println("Select an item to edit");
+                    for (int i = 0; i < currentOrder.getProducts().size(); i++) {
+                        System.out.print(i + 1 + ") " + currentOrder.getProducts().get(i));
                     }
-                    System.out.println("0) Go Back");
+                    System.out.println("\n0) Go Back");
 
-                    switch (scanner.nextLine()) {
-                        case "1" -> { // Removes the product
-                            currentOrder.removeProduct(editProduct);
-                            condition = false;
+                    int input = scanner.nextInt();
+                    scanner.nextLine();
+
+                    if (input == 0) {
+                        break;
+                    }
+
+                    Product editProduct = currentOrder.getProducts().get(input - 1);
+
+                    boolean condition = true;
+
+                    while (condition) {
+                        System.out.println("What would you like to do?");
+                        System.out.println("1) Remove Item");
+                        if (!(editProduct instanceof GarlicKnots)) { // Does not display edit option for garlic knots as they cannot be edited
+                            System.out.println("2) Edit Item");
                         }
-                        case "2" -> { // Displays related edit screen for the selected product, reads as invalid input for garlic knots
-                            if (editProduct instanceof Drink) {
-                                displayDrinkEditScreen(editProduct);
-                                condition = false;
-                            } else if (editProduct instanceof Pizza) {
-                                displayPizzaEditScreen(editProduct);
+                        System.out.println("0) Go Back");
+
+                        switch (scanner.nextLine()) {
+                            case "1" -> { // Removes the product
+                                currentOrder.removeProduct(editProduct);
                                 condition = false;
                             }
-                            else {
-                                System.err.println("Invalid Input");
+                            case "2" -> { // Displays related edit screen for the selected product, reads as invalid input for garlic knots
+                                if (editProduct instanceof Drink) {
+                                    displayDrinkEditScreen(editProduct);
+                                    condition = false;
+                                } else if (editProduct instanceof Pizza) {
+                                    displayPizzaEditScreen(editProduct);
+                                    condition = false;
+                                } else {
+                                    System.err.println("Invalid Input");
+                                }
                             }
+                            case "0" -> condition = false;
+                            default -> System.err.println("Invalid input");
                         }
-                        case "0" -> condition = false;
-                        default -> System.err.println("Invalid input");
                     }
+                } catch (Exception e) {
+                    System.err.println("Something Went Wrong!");
                 }
             }
-            catch (Exception e){
-                System.err.println("Something Went Wrong!");
-            }
+        }
+        else {
+            System.out.println("There are no items in the order");
         }
     }
 
@@ -425,55 +420,7 @@ public class UserInterface {
                             System.out.println(topping + " has been added");
                         }
                     }
-                    case "4" ->{
-                        if (!toppings.isEmpty()) {
-                            while (true) {
-
-                                System.out.println("Select a topping to edit");
-                                for (int i = 0; i < toppings.size(); i++) {
-                                    System.out.print(i + 1 + ") " + toppings.get(i) + " ");
-                                }
-                                System.out.println("\n0) Go Back");
-
-                                int input = scanner.nextInt();
-                                scanner.nextLine();
-
-                                if (input == 0) {
-                                    break;
-                                }
-
-                                Topping editTopping = toppings.get(input - 1);
-
-                                boolean editCondition = true;
-
-                                while (editCondition) {
-                                    System.out.println("What would you like to do?");
-                                    System.out.println("1) Remove Topping");
-                                    if (editTopping instanceof PremiumTopping) {
-                                        System.out.println("2) Edit Topping");
-                                    }
-                                    System.out.println("0) Go Back");
-
-                                    switch (scanner.nextLine()) {
-                                        case "1" -> {
-                                            toppings.remove(editTopping);
-                                            System.out.println(editTopping.getName() + " removed");
-                                            editCondition = false;
-                                        }
-                                        case "2" -> {
-                                            if (editTopping instanceof PremiumTopping) {
-                                                ((PremiumTopping) editTopping).setExtra((!((PremiumTopping) editTopping).isExtra()));
-                                            }
-                                        }
-                                        case "0" -> editCondition = false;
-                                    }
-                                }
-                            }
-                        }
-                        else {
-                            System.out.println("No toppings available to edit");
-                        }
-                    }
+                    case "4" -> displayToppingEditScreen(toppings); // Displays the topping edit options
                     case "0" -> condition = false;
                     default -> System.err.println("Invalid input");
                 }
@@ -482,6 +429,58 @@ public class UserInterface {
             catch (Exception e){
                 System.err.println("Something Went Wrong!");
             }
+        }
+    }
+
+    // Lets the user remove toppings and change the extra choice for premium toppings
+    public void displayToppingEditScreen(List<Topping> toppings){
+        if (!toppings.isEmpty()) {
+
+            while (true) {
+
+                System.out.println("Select a topping to edit");
+                for (int i = 0; i < toppings.size(); i++) {
+                    System.out.print(i + 1 + ") " + toppings.get(i) + " ");
+                }
+                System.out.println("\n0) Go Back");
+
+                int input = scanner.nextInt();
+                scanner.nextLine();
+
+                if (input == 0) {
+                    break;
+                }
+
+                Topping editTopping = toppings.get(input - 1);
+
+                boolean condition = true;
+
+                while (condition) {
+                    System.out.println("What would you like to do?");
+                    System.out.println("1) Remove Topping");
+                    if (editTopping instanceof PremiumTopping) { // Only premium toppings can be edited
+                        System.out.println("2) Edit Topping");
+                    }
+                    System.out.println("0) Go Back");
+
+                    switch (scanner.nextLine()) {
+                        case "1" -> { // Removes the topping
+                            toppings.remove(editTopping);
+                            System.out.println(editTopping.getName() + " removed");
+                            condition = false;
+                        }
+                        case "2" -> { // Changes the extra boolean on premium topping
+                            if (editTopping instanceof PremiumTopping) {
+                                ((PremiumTopping) editTopping).setExtra((!((PremiumTopping) editTopping).isExtra()));
+                            }
+                        }
+                        case "0" -> condition = false;
+                    }
+                }
+            }
+        }
+        else {
+            System.out.println("No toppings available to edit");
         }
     }
 }
