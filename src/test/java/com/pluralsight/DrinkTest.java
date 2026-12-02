@@ -11,7 +11,7 @@ class DrinkTest {
     @Test
     void getTotal_MediumDrink_TotalIs250(){
         BigDecimal expected = new BigDecimal("2.50");
-        Drink cocaCola = new Drink("Coca-Cola",2);
+        Drink cocaCola = new Drink("Cola",2);
 
         assertEquals(expected, cocaCola.getTotal());
     }

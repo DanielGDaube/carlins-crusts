@@ -153,16 +153,49 @@ public class UserInterface {
     // Displays screen to add new drinks to the order
     // User selects size and drink
     public void displayDrinkScreen(){
-        System.out.println("What size?");
-        System.out.println("1) Small $2.00|2) Medium $2.50|3) Large $3.00");
-        int size = scanner.nextInt();
-        scanner.nextLine();
+        boolean condition = true;
+        int size = 0;
+        String name = "";
 
-        System.out.println("What drink?");
-        String name = scanner.nextLine();
+        while (condition) {
+            System.out.println("What size?");
+            System.out.println("1) Small $2.00|2) Medium $2.50|3) Large $3.00");
+            System.out.println("0) Cancel");
 
-        currentOrder.addProduct(new Drink(name,size));
-        System.out.println("You have added a drink");
+            switch (scanner.nextLine()){
+                case "1" -> size = 1;
+                case "2" -> size = 2;
+                case "3" -> size = 3;
+                case "0" -> {
+                    return;
+                }
+                default -> {
+                    System.err.println("Invalid Input!");
+                    continue;
+                }
+            }
+
+            System.out.println("What drink?");
+            System.out.println("1) Cola|2) Lemonade|3) Iced Tea");
+            System.out.println("0) Cancel");
+
+            switch (scanner.nextLine()){
+                case "1" -> name = "Cola";
+                case "2" -> name = "Lemonade";
+                case "3" -> name = "Iced Tea";
+                case "0" -> {
+                    return;
+                }
+                default -> {
+                    System.err.println("Invalid Input!");
+                    continue;
+                }
+            }
+
+            currentOrder.addProduct(new Drink(name, size));
+            System.out.println("You have added a drink");
+            condition = false;
+        }
     }
 
     // Displays current items in the order and total cost
