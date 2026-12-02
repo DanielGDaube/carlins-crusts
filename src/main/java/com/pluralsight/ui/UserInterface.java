@@ -114,7 +114,7 @@ public class UserInterface {
     public void displayPizzaScreen(){
         List<Topping> toppings = new ArrayList<>();
         boolean condition = true;
-        String crust = "";
+        String crust;
         int size;
 
         while (condition) {
@@ -126,7 +126,7 @@ public class UserInterface {
                     case "1" ->{}
                     case "2" -> {
                         displaySignaturePizzaScreen();
-                        condition = false;
+                        return;
                     }
                     case "0" -> {
                         return;
@@ -254,8 +254,8 @@ public class UserInterface {
     // Displays screen to add new drinks to the order
     // User selects size and drink
     public void displayDrinkScreen(){
-        int size = 0;
-        String name = "";
+        int size;
+        String name;
 
         while (true) {
             System.out.println("What size?");
@@ -411,7 +411,7 @@ public class UserInterface {
                 }
                 case "2" -> {
                     System.out.println("What drink would you like?");
-                    ((Drink) editProduct).setName(scanner.nextLine());
+                    editProduct.setName(scanner.nextLine());
                 }
                 case "0" -> condition = false;
                 default -> System.err.println("Invalid input");
@@ -453,7 +453,6 @@ public class UserInterface {
                     }
 
                     ((Pizza) editProduct).setSize(size);
-                    scanner.nextLine();
                 }
                 case "3" -> ((Pizza) editProduct).setStuffedCrust(!((Pizza) editProduct).isStuffedCrust());
                 case "4" -> displayToppingScreen(((Pizza) editProduct).getSize(), ((Pizza) editProduct).getToppings());
