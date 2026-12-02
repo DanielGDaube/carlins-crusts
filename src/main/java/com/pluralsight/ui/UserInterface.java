@@ -213,8 +213,7 @@ public class UserInterface {
                 for (int i = 0; i < currentOrder.getProducts().size(); i++) {
                     System.out.print(i + 1 + ") " + currentOrder.getProducts().get(i));
                 }
-                System.out.print("\n0) Go Back");
-                System.out.println();
+                System.out.println("\n0) Go Back");
 
                 int input = scanner.nextInt();
                 scanner.nextLine();
@@ -311,7 +310,7 @@ public class UserInterface {
                 }
 
                 System.out.println();
-                System.out.println("1) Regular Toppings\n2) Premium Toppings\n3) Sauces\n0) Go Back");
+                System.out.println("1) Regular Toppings\n2) Premium Toppings\n3) Sauces\n4) Edit Toppings\n0) Go Back");
 
                 switch (scanner.nextLine()){
                     case "1" -> {
@@ -323,8 +322,7 @@ public class UserInterface {
                             for (int i = 0; i < menuLoader.getRegularToppings().size(); i++) {
                                 System.out.print(i + 1 + ") " + menuLoader.getRegularToppings().get(i) + " ");
                             }
-                            System.out.print("0) Go Back");
-                            System.out.println();
+                            System.out.println("0) Go Back");;
 
                             int input = scanner.nextInt();
                             scanner.nextLine();
@@ -350,8 +348,7 @@ public class UserInterface {
                             for (int i = 0; i < menuLoader.getPremiumToppings().size(); i++) {
                                 System.out.print(i + 1 + ") " + menuLoader.getPremiumToppings().get(i) + " ");
                             }
-                            System.out.print("0) Go Back");
-                            System.out.println();
+                            System.out.println("0) Go Back");
 
                             int input = scanner.nextInt();
                             scanner.nextLine();
@@ -388,8 +385,7 @@ public class UserInterface {
                             for (int i = 0; i < menuLoader.getSauces().size(); i++) {
                                 System.out.print(i + 1 + ") " + menuLoader.getSauces().get(i) + " ");
                             }
-                            System.out.print("0) Go Back");
-                            System.out.println();
+                            System.out.println("0) Go Back");
 
                             int input = scanner.nextInt();
                             scanner.nextLine();
@@ -402,6 +398,55 @@ public class UserInterface {
 
                             toppings.add(topping);
                             System.out.println(topping + " has been added");
+                        }
+                    }
+                    case "4" ->{
+                        if (!toppings.isEmpty()) {
+                            while (true) {
+
+                                System.out.println("Select a topping to edit");
+                                for (int i = 0; i < toppings.size(); i++) {
+                                    System.out.print(i + 1 + ") " + toppings.get(i) + " ");
+                                }
+                                System.out.println("\n0) Go Back");
+
+                                int input = scanner.nextInt();
+                                scanner.nextLine();
+
+                                if (input == 0) {
+                                    break;
+                                }
+
+                                Topping editTopping = toppings.get(input - 1);
+
+                                boolean editCondition = true;
+
+                                while (editCondition) {
+                                    System.out.println("What would you like to do?");
+                                    System.out.println("1) Remove Topping");
+                                    if (editTopping instanceof PremiumTopping) {
+                                        System.out.println("2) Edit Topping");
+                                    }
+                                    System.out.println("0) Go Back");
+
+                                    switch (scanner.nextLine()) {
+                                        case "1" -> {
+                                            toppings.remove(editTopping);
+                                            System.out.println(editTopping.getName() + " removed");
+                                            editCondition = false;
+                                        }
+                                        case "2" -> {
+                                            if (editTopping instanceof PremiumTopping) {
+                                                ((PremiumTopping) editTopping).setExtra((!((PremiumTopping) editTopping).isExtra()));
+                                            }
+                                        }
+                                        case "0" -> editCondition = false;
+                                    }
+                                }
+                            }
+                        }
+                        else {
+                            System.out.println("No toppings available to edit");
                         }
                     }
                     case "0" -> condition = false;
