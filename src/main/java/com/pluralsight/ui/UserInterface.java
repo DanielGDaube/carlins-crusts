@@ -422,6 +422,8 @@ public class UserInterface {
     // Gives the user the options to change crust, size, stuffed crust choice, and toppings on their pizza
     public void displayPizzaEditScreen(Product editProduct){
         boolean condition = true;
+        String crust = "";
+        int size = 0;
 
         while (condition) {
             System.out.println("1) Change Crust\n2) Change Size\n3) Change Stuffed Crust\n4) Edit Toppings\n0) Go Back");
@@ -429,15 +431,28 @@ public class UserInterface {
             switch (scanner.nextLine().trim()) {
                 case "1" -> {
                     System.out.println("What Crust?");
-                    System.out.println("Thin|Regular|Thick|Cauliflower");
+                    System.out.println("1) Thin 2) Regular 3) Thick 4) Cauliflower");
 
-                    ((Pizza) editProduct).setCrust(scanner.nextLine().trim());
+                    switch (scanner.nextLine().trim()){
+                        case "1" -> crust = "Thin";
+                        case "2" -> crust = "Regular";
+                        case "3" -> crust = "Thick";
+                        case "4" -> crust = "Cauliflower";
+                    }
+
+                    ((Pizza) editProduct).setCrust(crust);
                 }
                 case "2" -> {
                     System.out.println("What Size?");
-                    System.out.println("8\" $8.50|12\" $12.00|16\" $16.50");
+                    System.out.println("1) 8\" $8.50 2) 12\" $12.00 3) 16\" $16.50");
 
-                    ((Pizza) editProduct).setSize(scanner.nextInt());
+                    switch (scanner.nextLine().trim()){
+                        case "1" -> size = 8;
+                        case "2" -> size = 12;
+                        case "3" -> size = 16;
+                    }
+
+                    ((Pizza) editProduct).setSize(size);
                     scanner.nextLine();
                 }
                 case "3" -> ((Pizza) editProduct).setStuffedCrust(!((Pizza) editProduct).isStuffedCrust());
