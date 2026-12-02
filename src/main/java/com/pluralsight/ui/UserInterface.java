@@ -230,8 +230,7 @@ public class UserInterface {
             try {
                 menuLoader.loadPizzas();
 
-                System.out.println("----Signature Pizzas----");
-                Pizza pizza = displayMenuList(menuLoader.getSignaturePizzas());
+                Pizza pizza = displayMenuList(menuLoader.getSignaturePizzas(),"signaturePizzas",0);
 
                 System.out.println("Would you like to edit?");
                 System.out.println("1) Edit 2) Continue");
@@ -354,8 +353,7 @@ public class UserInterface {
         if (!currentOrder.getProducts().isEmpty()) {
                 try {
 
-                    System.out.println("Select an item to edit");
-                    Product editProduct = displayMenuList(currentOrder.getProducts());
+                    Product editProduct = displayMenuList(currentOrder.getProducts(),"itemEdit",0);
 
                     boolean condition = true;
 
@@ -488,8 +486,7 @@ public class UserInterface {
                         // Displays the regular topping options, 0 returns to the topping screen options
                             menuLoader.loadRegularToppings();
 
-                            System.out.println("----Regular Toppings----");
-                            Topping topping = displayMenuList(menuLoader.getRegularToppings());
+                            Topping topping = displayMenuList(menuLoader.getRegularToppings(),"regularToppings",size);
 
                             if (topping == null){
                                 break;
@@ -505,10 +502,7 @@ public class UserInterface {
                         while (condition){
                             menuLoader.loadPremiumToppings();
 
-                            System.out.println("----Premium Toppings----");
-                            System.out.println("$" + menuLoader.getMeat().getTotal(size) + " each for meats and $"
-                                    + menuLoader.getCheese().getTotal(size) + " each for cheese");
-                            Topping topping = displayMenuList(menuLoader.getPremiumToppings());
+                            Topping topping = displayMenuList(menuLoader.getPremiumToppings(),"premiumToppings",size);
 
                             if (topping == null){
                                 break;
@@ -545,8 +539,7 @@ public class UserInterface {
                         // Displays the sauce options, 0 returns to the topping screen options
                             menuLoader.loadSauces();
 
-                            System.out.println("----Sauces----");
-                            Topping topping = displayMenuList(menuLoader.getSauces());
+                            Topping topping = displayMenuList(menuLoader.getSauces(),"sauces",size);
 
                             if (topping == null){
                                 break;
@@ -575,8 +568,7 @@ public class UserInterface {
             boolean condition = true;
 
             while (condition) {
-                System.out.println("Select a topping to edit");
-                Topping editTopping = displayMenuList(toppings);
+                Topping editTopping = displayMenuList(toppings,"toppingEdit",0);
 
                 if (editTopping == null){
                     break;
@@ -609,11 +601,25 @@ public class UserInterface {
         }
     }
 
-    public <T> T displayMenuList(List<T> list){
+    public <T> T displayMenuList(List<T> list, String menuType, int pizzaSize){
         T item = null;
 
         if (!list.isEmpty()) {
             while (true) {
+                switch (menuType){
+                    case "itemEdit" -> System.out.println("Select an item to edit");
+                    case "toppingEdit" -> System.out.println("Select a topping to edit");
+                    case "regularToppings" -> System.out.println("----Regular Toppings----");
+                    case "premiumToppings" ->{
+                        System.out.println("----Premium Toppings----");
+                        System.out.println("$" + menuLoader.getMeat().getTotal(pizzaSize) + " each for meats and $"
+                                + menuLoader.getCheese().getTotal(pizzaSize) + " each for cheese");
+                    }
+                    case "sauces" -> System.out.println("----Sauces----");
+                    case "signaturePizzas" -> System.out.println("----Signature Pizzas----");
+
+                }
+
                 for (int i = 0; i < list.size(); i++) {
                     System.out.print(i + 1 + ") " + list.get(i));
                 }
