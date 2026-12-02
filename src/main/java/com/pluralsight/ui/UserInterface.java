@@ -435,6 +435,9 @@ public class UserInterface {
 
                             if (input == 0) {
                                 break;
+                            } else if (input < 0 || input > menuLoader.getRegularToppings().size()) {
+                                System.err.println("Invalid Input");
+                                continue;
                             }
 
                             Topping topping = menuLoader.getRegularToppings().get(input - 1);
@@ -456,6 +459,9 @@ public class UserInterface {
 
                             if (input == 0) {
                                 break;
+                            } else if (input < 0 || input > menuLoader.getPremiumToppings().size()) {
+                                System.err.println("Invalid Input");
+                                continue;
                             }
 
                             Topping topping = menuLoader.getPremiumToppings().get(input - 1);
@@ -497,6 +503,9 @@ public class UserInterface {
 
                             if (input == 0) {
                                 break;
+                            } else if (input < 0 || input > menuLoader.getSauces().size()) {
+                                System.err.println("Invalid Input");
+                                continue;
                             }
 
                             Topping topping = menuLoader.getSauces().get(input - 1);
@@ -529,6 +538,9 @@ public class UserInterface {
 
                 if (input == 0) {
                     break;
+                } else if (input < 0 || input > toppings.size()) {
+                    System.err.println("Invalid Input");
+                    continue;
                 }
 
                 Topping editTopping = toppings.get(input - 1);
