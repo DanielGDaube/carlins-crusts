@@ -299,12 +299,7 @@ public class UserInterface {
                 try {
 
                     System.out.println("Select an item to edit");
-                    for (int i = 0; i < currentOrder.getProducts().size(); i++) {
-                        System.out.print(i + 1 + ") " + currentOrder.getProducts().get(i));
-                    }
-                    System.out.println("\n0) Go Back");
-
-                    int input = scanner.nextInt();
+                    int input = displayMenuList(currentOrder.getProducts());
                     scanner.nextLine();
 
                     if (input == 0) {
@@ -435,12 +430,7 @@ public class UserInterface {
                             menuLoader.loadRegularToppings();
 
                             System.out.println("----Regular Toppings----");
-                            for (int i = 0; i < menuLoader.getRegularToppings().size(); i++) {
-                                System.out.print(i + 1 + ") " + menuLoader.getRegularToppings().get(i) + " ");
-                            }
-                            System.out.println("0) Go Back");;
-
-                            int input = scanner.nextInt();
+                            int input = displayMenuList(menuLoader.getRegularToppings());
                             scanner.nextLine();
 
                             if (input == 0) {
@@ -461,12 +451,7 @@ public class UserInterface {
                             System.out.println("----Premium Toppings----");
                             System.out.println("$" + menuLoader.getMeat().getTotal(size) + " each for meats and $"
                                     + menuLoader.getCheese().getTotal(size) + " each for cheese");
-                            for (int i = 0; i < menuLoader.getPremiumToppings().size(); i++) {
-                                System.out.print(i + 1 + ") " + menuLoader.getPremiumToppings().get(i) + " ");
-                            }
-                            System.out.println("0) Go Back");
-
-                            int input = scanner.nextInt();
+                            int input = displayMenuList(menuLoader.getPremiumToppings());
                             scanner.nextLine();
 
                             if (input == 0) {
@@ -482,10 +467,19 @@ public class UserInterface {
                             extraCost = extraCost.subtract(topping.getTotal(size));
 
                             System.out.println("Extra? +$" + extraCost);
-                            System.out.println("Yes/No");
+                            System.out.println("1) Yes 2) No");
+                            System.out.println("0) Cancel");
 
-                            if (scanner.nextLine().equalsIgnoreCase("yes")) {
-                                ((PremiumTopping) topping).setExtra(true);
+                            switch (scanner.nextLine().trim()){
+                                case "1" -> ((PremiumTopping) topping).setExtra(true);
+                                case "2" ->{}
+                                case "0" -> {
+                                    continue;
+                                }
+                                default -> {
+                                    System.err.println("Invalid Input!");
+                                    continue;
+                                }
                             }
 
                             toppings.add(topping);
@@ -498,12 +492,7 @@ public class UserInterface {
                             menuLoader.loadSauces();
 
                             System.out.println("----Sauces----");
-                            for (int i = 0; i < menuLoader.getSauces().size(); i++) {
-                                System.out.print(i + 1 + ") " + menuLoader.getSauces().get(i) + " ");
-                            }
-                            System.out.println("0) Go Back");
-
-                            int input = scanner.nextInt();
+                            int input = displayMenuList(menuLoader.getSauces());
                             scanner.nextLine();
 
                             if (input == 0) {
@@ -535,12 +524,7 @@ public class UserInterface {
             while (true) {
 
                 System.out.println("Select a topping to edit");
-                for (int i = 0; i < toppings.size(); i++) {
-                    System.out.print(i + 1 + ") " + toppings.get(i) + " ");
-                }
-                System.out.println("\n0) Go Back");
-
-                int input = scanner.nextInt();
+                int input = displayMenuList(toppings);
                 scanner.nextLine();
 
                 if (input == 0) {
@@ -578,5 +562,14 @@ public class UserInterface {
         else {
             System.out.println("No toppings available to edit");
         }
+    }
+
+    public <T> int displayMenuList(List<T> list){
+        for (int i = 0; i < list.size(); i++) {
+            System.out.print(i + 1 + ") " + list.get(i) + " ");
+        }
+        System.out.println("\n0) Go Back");
+
+        return scanner.nextInt();
     }
 }
