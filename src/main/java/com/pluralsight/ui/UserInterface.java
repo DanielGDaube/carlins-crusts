@@ -16,6 +16,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import java.util.regex.Pattern;
 
 public class UserInterface {
     private static final Scanner scanner = new Scanner(System.in);
@@ -23,6 +24,8 @@ public class UserInterface {
     private static final String DATETIME_PATTERN = "yyyyMMdd-HHmmss";
 
     private static final DateTimeFormatter DATETIME_FMT = DateTimeFormatter.ofPattern(DATETIME_PATTERN);
+
+    private static final Pattern pattern = Pattern.compile("0123456789");
 
     // 2 private fields
     private Order currentOrder;
@@ -612,11 +615,16 @@ public class UserInterface {
         if (!list.isEmpty()) {
             while (true) {
                 for (int i = 0; i < list.size(); i++) {
-                    System.out.print(i + 1 + ") " + list.get(i) + " ");
+                    System.out.print(i + 1 + ") " + list.get(i));
                 }
                 System.out.println("\n0) Go Back");
 
                 String input = scanner.nextLine().trim();
+                if (input.matches("[^0-9]") || input.isEmpty()){
+                    System.err.println("Invalid Input");
+                    continue;
+                }
+
                 int index = Integer.parseInt(input);
 
                 if (input.equals("0")) {
