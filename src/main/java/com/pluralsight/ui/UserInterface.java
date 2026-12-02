@@ -232,6 +232,10 @@ public class UserInterface {
 
                 Pizza pizza = displayMenuList(menuLoader.getSignaturePizzas(),"signaturePizzas",0);
 
+                if (pizza == null){
+                    break;
+                }
+
                 System.out.println("Would you like to edit?");
                 System.out.println("1) Edit 2) Continue");
 
@@ -351,9 +355,14 @@ public class UserInterface {
     // Asks the user what they would like to edit about the item
     public void displayEditScreen(){
         if (!currentOrder.getProducts().isEmpty()) {
+            while (true) {
                 try {
 
-                    Product editProduct = displayMenuList(currentOrder.getProducts(),"itemEdit",0);
+                    Product editProduct = displayMenuList(currentOrder.getProducts(), "itemEdit", 0);
+
+                    if (editProduct == null) {
+                        break;
+                    }
 
                     boolean condition = true;
 
@@ -385,9 +394,11 @@ public class UserInterface {
                             default -> System.err.println("Invalid input");
                         }
                     }
+                    break;
                 } catch (Exception e) {
                     System.err.println("Something Went Wrong!");
                 }
+            }
         }
         else {
             System.out.println("There are no items in the order");
