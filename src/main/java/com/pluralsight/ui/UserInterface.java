@@ -52,6 +52,7 @@ public class UserInterface {
 
         while (condition){
             try {
+                System.out.println("Welcome To Carlin's Crusts\n");
                 System.out.println("1) New Order\n0) Exit");
 
                 switch (scanner.nextLine().trim()) {
