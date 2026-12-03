@@ -99,20 +99,6 @@ public class Pizza extends Product {
             pizzaString.append("Stuffed ");
         }
         pizzaString.append(crust).append(" crust");
-        /*if (!toppings.isEmpty()){
-            pizzaString.append("\n  Toppings: ");
-
-            toppings.stream() // Finds duplicate toppings and adds them as one line
-                    .map(Topping::getName).collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
-                    .forEach((toppingName, frequency) -> {
-                        if (frequency > 1){
-                            pizzaString.append(toppingName).append(" X").append(frequency).append(" ");
-                        }
-                        else {
-                            pizzaString.append(toppingName).append(" ");
-                        }
-                    });
-            }*/
 
         return pizzaString.toString();
     }
