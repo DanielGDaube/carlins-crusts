@@ -99,7 +99,7 @@ public class Pizza extends Product {
             pizzaString.append("Stuffed ");
         }
         pizzaString.append(crust).append(" crust");
-        if (!toppings.isEmpty()){
+        /*if (!toppings.isEmpty()){
             pizzaString.append("\n  Toppings: ");
 
             toppings.stream() // Finds duplicate toppings and adds them as one line
@@ -112,8 +112,7 @@ public class Pizza extends Product {
                             pizzaString.append(toppingName).append(" ");
                         }
                     });
-            }
-        pizzaString.append("\n");
+            }*/
 
         return pizzaString.toString();
     }

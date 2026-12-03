@@ -492,20 +492,9 @@ public class UserInterface {
             try {
                 if (!toppings.isEmpty()){
                     System.out.println("Current Toppings");
-                    toppings.stream() // Counts duplicate toppings on an order and prints them as one line
-                            .map(Topping::getName).collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
-                            .forEach((toppingName, frequency) -> {
-                                if (frequency > 1){
-                                    System.out.print(toppingName + " X" + frequency + " ");
-                                }
-                                else {
-                                    System.out.print(toppingName + " ");
-                                }
-                            });
+                    displayCurrentToppings(toppings);
                 }
-                System.out.println();
 
-                System.out.println();
                 System.out.println("1) Regular Toppings\n2) Premium Toppings\n3) Sauces\n4) Edit Toppings\n0) Go Back");
 
                 switch (scanner.nextLine().trim()){
@@ -651,6 +640,10 @@ public class UserInterface {
 
                 for (int i = 0; i < list.size(); i++) {
                     System.out.print(i + 1 + ") " + list.get(i) + " ");
+                    if (list.get(i) instanceof Pizza){
+                        System.out.println();
+                        displayCurrentToppings(((Pizza) list.get(i)).getToppings());
+                    }
                 }
                 System.out.println("\n0) Go Back");
 
@@ -701,6 +694,26 @@ public class UserInterface {
                     else {
                         System.out.println(item + " $" + cost);
                     }
+                    if (item instanceof Pizza){
+                        displayCurrentToppings(((Pizza) item).getToppings());
+                    }
                 });
+    }
+
+    // Displays the current toppings on a pizza
+    // Counts duplicate toppings on an order and prints them as one line
+    public void displayCurrentToppings(List<Topping> toppings){
+        System.out.print("    ");
+        toppings.stream()
+                .map(Topping::getName).collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
+                .forEach((toppingName, frequency) -> {
+                    if (frequency > 1){
+                        System.out.print(toppingName + " X" + frequency + " ");
+                    }
+                    else {
+                        System.out.print(toppingName + " ");
+                    }
+                });
+        System.out.println();
     }
 }
