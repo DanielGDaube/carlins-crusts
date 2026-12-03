@@ -29,8 +29,8 @@ public abstract class Product implements Purchasable {
         return null;
     }
 
-    @Override
+    /*@Override
     public String toString() {
         return name + " $" + getTotal() + "\n";
-    }
+    }*/
 }

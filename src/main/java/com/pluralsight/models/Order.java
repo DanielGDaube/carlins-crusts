@@ -41,7 +41,7 @@ public class Order implements Purchasable {
     }
 
     // Returns a string made of product names
-    @Override
+   /* @Override
     public String toString() {
         StringBuilder builder = new StringBuilder();
 
@@ -49,5 +49,5 @@ public class Order implements Purchasable {
             builder.append(product.getName()).append("\n");
         }
         return builder.toString();
-    }
+    }*/
 }

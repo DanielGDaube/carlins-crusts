@@ -13,4 +13,9 @@ public class GarlicKnots extends Product{
     public BigDecimal getTotal() {
         return new BigDecimal("1.50");
     }
+
+    @Override
+    public String toString() {
+        return getName();
+    }
 }

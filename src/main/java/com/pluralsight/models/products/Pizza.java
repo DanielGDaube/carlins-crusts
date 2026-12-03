@@ -6,6 +6,8 @@ import com.pluralsight.models.toppings.Topping;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 public class Pizza extends Product {
     // 5 private fields
@@ -90,18 +92,26 @@ public class Pizza extends Product {
         StringBuilder pizzaString = new StringBuilder();
 
         if (signature){
-            pizzaString.append(getName()).append("\n");
+            pizzaString.append(getName().toUpperCase()).append(": ");
         }
         pizzaString.append(size).append("\" ");
         if (stuffedCrust){
             pizzaString.append("Stuffed ");
         }
-        pizzaString.append(crust).append(" crust").append(" $").append(getTotal());
+        pizzaString.append(crust).append(" crust");
         if (!toppings.isEmpty()){
-            pizzaString.append("\n Toppings: ");
-            for (Topping topping : toppings) {
-                pizzaString.append(topping).append(" ");
-                }
+            pizzaString.append("\n  Toppings: ");
+
+            toppings.stream() // Finds duplicate toppings and adds them as one line
+                    .map(Topping::getName).collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
+                    .forEach((toppingName, frequency) -> {
+                        if (frequency > 1){
+                            pizzaString.append(toppingName).append(" X").append(frequency).append(" ");
+                        }
+                        else {
+                            pizzaString.append(toppingName).append(" ");
+                        }
+                    });
             }
         pizzaString.append("\n");
 

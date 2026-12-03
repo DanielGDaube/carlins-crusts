@@ -14,11 +14,9 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Scanner;
 import java.util.function.Function;
-import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 public class UserInterface {
@@ -80,7 +78,7 @@ public class UserInterface {
 
         while (condition){
             try {
-                System.out.println(currentOrder);
+                displayCurrentOrder();
 
                 System.out.println("1) Add Pizza\n2) Add Drink");
                 System.out.println("3) Add Garlic Knots $1.50\n4) Checkout");
@@ -117,12 +115,12 @@ public class UserInterface {
     // Customer chooses crust, size, toppings, and stuffed crust
     // Choosing to add toppings calls displayToppingScreen()
     public void displayPizzaScreen(){
-        List<Topping> toppings = new ArrayList<>();
         boolean condition = true;
         String crust;
         int size;
 
         while (condition) {
+            List<Topping> toppings = new ArrayList<>();
             try {
                 System.out.println("1) Build Your Own 2) Signature Pizzas");
                 System.out.println("0) Cancel");
@@ -210,7 +208,7 @@ public class UserInterface {
                     }
                 }
 
-                String name = size + "\" " + crust + " Crust";
+                String name = size + "\" " + crust + " Crust\n";
 
                 Pizza pizza = new Pizza(name, size, crust, stuffedCrust,false);
                 if (!toppings.isEmpty()) {
@@ -325,25 +323,7 @@ public class UserInterface {
             while (condition) {
                 try {
                     System.out.println("----Current Order----");
-                    currentOrder.getProducts().stream()
-                            .map(Product::getName).collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
-                            .forEach((productName, frequency) -> {
-                                BigDecimal cost = BigDecimal.ZERO;
-
-                                for (Product product : currentOrder.getProducts()) {
-                                    if (product.getName().equals(productName)){
-
-                                        cost = product.getTotal();
-                                        cost = cost.multiply(BigDecimal.valueOf(frequency));
-                                    }
-                                }
-                                if (frequency > 1) {
-                                    System.out.println(productName + ": X" + frequency + " $" + cost);
-                                }
-                                else {
-                                    System.out.println(productName + ": $" + cost);
-                                }
-                            });
+                    displayCurrentOrder();
 
                     System.out.println("Your total is $" + currentOrder.getTotal());
 
@@ -512,10 +492,18 @@ public class UserInterface {
             try {
                 if (!toppings.isEmpty()){
                     System.out.println("Current Toppings");
-                    for (Topping topping : toppings) {
-                        System.out.print(topping + " ");
-                    }
+                    toppings.stream() // Counts duplicate toppings on an order and prints them as one line
+                            .map(Topping::getName).collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
+                            .forEach((toppingName, frequency) -> {
+                                if (frequency > 1){
+                                    System.out.print(toppingName + " X" + frequency + " ");
+                                }
+                                else {
+                                    System.out.print(toppingName + " ");
+                                }
+                            });
                 }
+                System.out.println();
 
                 System.out.println();
                 System.out.println("1) Regular Toppings\n2) Premium Toppings\n3) Sauces\n4) Edit Toppings\n0) Go Back");
@@ -662,7 +650,7 @@ public class UserInterface {
                 }
 
                 for (int i = 0; i < list.size(); i++) {
-                    System.out.print(i + 1 + ") " + list.get(i));
+                    System.out.print(i + 1 + ") " + list.get(i) + " ");
                 }
                 System.out.println("\n0) Go Back");
 
@@ -686,5 +674,33 @@ public class UserInterface {
             }
         }
         return item;
+    }
+
+    // Displays the items in the current order and their cost total
+    // Duplicate items are printed on one line with combined cost total
+    public void displayCurrentOrder(){
+        currentOrder.getProducts().stream() // Maps the products by name and counts reoccurring names
+                .map(Product::getName).collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
+                .forEach((productName, frequency) -> {
+                    BigDecimal cost = BigDecimal.ZERO;
+                    Product item = null;
+
+                    // Changes the list items back to Products from their names to use their toString()
+                    // Gets the cost of each item, duplicates have their cost totaled together
+                    for (Product product : currentOrder.getProducts()) {
+                        if (product.getName().equals(productName)){
+
+                            cost = product.getTotal();
+                            cost = cost.multiply(BigDecimal.valueOf(frequency));
+                            item = product;
+                        }
+                    }
+                    if (frequency > 1) {
+                        System.out.println(item + ": X" + frequency + " $" + cost);
+                    }
+                    else {
+                        System.out.println(item + " $" + cost);
+                    }
+                });
     }
 }
