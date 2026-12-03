@@ -39,14 +39,6 @@ public class Drink extends Product {
 
     @Override
     public String toString() {
-        String drinkName = "";
-
-        switch (size){
-            case 1 -> drinkName = drinkName + "Small ";
-            case 2 -> drinkName = drinkName + "Medium ";
-            case 3 -> drinkName = drinkName + "Large ";
-        }
-        drinkName = drinkName + getName() + " $" +getTotal() +"\n";
-        return drinkName;
+        return getName() + " $" +getTotal() +"\n";
     }
 }

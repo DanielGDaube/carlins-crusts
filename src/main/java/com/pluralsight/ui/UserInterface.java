@@ -14,9 +14,12 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Scanner;
+import java.util.function.Function;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 public class UserInterface {
     private static final Scanner scanner = new Scanner(System.in);
@@ -24,8 +27,6 @@ public class UserInterface {
     private static final String DATETIME_PATTERN = "yyyyMMdd-HHmmss";
 
     private static final DateTimeFormatter DATETIME_FMT = DateTimeFormatter.ofPattern(DATETIME_PATTERN);
-
-    private static final Pattern pattern = Pattern.compile("0123456789");
 
     // 2 private fields
     private Order currentOrder;
@@ -270,9 +271,18 @@ public class UserInterface {
             System.out.println("0) Cancel");
 
             switch (scanner.nextLine().trim()) {
-                case "1" -> size = 1;
-                case "2" -> size = 2;
-                case "3" -> size = 3;
+                case "1" -> {
+                    size = 1;
+                    name = "Small ";
+                }
+                case "2" -> {
+                    size = 2;
+                    name = "Medium ";
+                }
+                case "3" -> {
+                    size = 3;
+                    name = "Large ";
+                }
                 case "0" -> {
                     return;
                 }
@@ -287,9 +297,9 @@ public class UserInterface {
             System.out.println("0) Cancel");
 
             switch (scanner.nextLine().trim()) {
-                case "1" -> name = "Cola";
-                case "2" -> name = "Lemonade";
-                case "3" -> name = "Iced Tea";
+                case "1" -> name = name + "Cola";
+                case "2" -> name = name + "Lemonade";
+                case "3" -> name = name + "Iced Tea";
                 case "0" -> {
                     return;
                 }
@@ -315,9 +325,26 @@ public class UserInterface {
             while (condition) {
                 try {
                     System.out.println("----Current Order----");
-                    for (Product product : currentOrder.getProducts()) {
-                        System.out.print(product);
-                    }
+                    currentOrder.getProducts().stream()
+                            .map(Product::getName).collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
+                            .forEach((productName, frequency) -> {
+                                BigDecimal cost = BigDecimal.ZERO;
+
+                                for (Product product : currentOrder.getProducts()) {
+                                    if (product.getName().equals(productName)){
+
+                                        cost = product.getTotal();
+                                        cost = cost.multiply(BigDecimal.valueOf(frequency));
+                                    }
+                                }
+                                if (frequency > 1) {
+                                    System.out.println(productName + ": X" + frequency + " $" + cost);
+                                }
+                                else {
+                                    System.out.println(productName + ": $" + cost);
+                                }
+                            });
+
                     System.out.println("Your total is $" + currentOrder.getTotal());
 
                     System.out.println("Would you like to proceed with checkout?");
