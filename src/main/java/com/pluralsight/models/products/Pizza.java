@@ -92,8 +92,10 @@ public class Pizza extends Product {
             pizzaString.append(getName().toUpperCase()).append(": ");
         }
         pizzaString.append(size).append("\" ");
-
-        pizzaString.append(crust).append(" crust");
+        if (stuffedCrust && !signature){
+            pizzaString.append("Stuffed ");
+        }
+        pizzaString.append(crust).append(" Crust");
 
         return pizzaString.toString();
     }
