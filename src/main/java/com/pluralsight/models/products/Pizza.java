@@ -1,13 +1,10 @@
 package com.pluralsight.models.products;
 
-import com.pluralsight.models.toppings.Sauce;
 import com.pluralsight.models.toppings.Topping;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 
 public class Pizza extends Product {
     // 5 private fields

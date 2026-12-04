@@ -13,9 +13,7 @@ import com.pluralsight.models.toppings.Topping;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Scanner;
+import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -208,10 +206,16 @@ public class UserInterface {
                     }
                 }
 
-                String name = size + "\" " + crust + " Crust\n";
+                StringBuilder name = new StringBuilder(size + "\" ");
+                if (stuffedCrust){
+                    name.append("Stuffed ");
+                }
+                name.append(crust).append(" Crust\n");
 
-                Pizza pizza = new Pizza(name, size, crust, stuffedCrust,false);
+                Pizza pizza = new Pizza(name.toString(), size, crust, stuffedCrust,false);
+
                 if (!toppings.isEmpty()) {
+                    toppings.sort(Comparator.comparing(Topping::getName));
                     for (Topping topping : toppings) {
                         pizza.addTopping(topping);
                     }
@@ -672,48 +676,86 @@ public class UserInterface {
     // Displays the items in the current order and their cost total
     // Duplicate items are printed on one line with combined cost total
     public void displayCurrentOrder(){
-        currentOrder.getProducts().stream() // Maps the products by name and counts reoccurring names
-                .map(Product::getName).collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
-                .forEach((productName, frequency) -> {
-                    BigDecimal cost = BigDecimal.ZERO;
-                    Product item = null;
+        if (!currentOrder.getProducts().isEmpty()) {
+            // Separates pizzas and other items into 2 separate lists
+            List<Product> pizzas = currentOrder.getProducts().stream()
+                    .filter(product -> product instanceof Pizza).toList();
+            List<Product> extras = currentOrder.getProducts().stream()
+                    .filter(product -> !(product instanceof Pizza)).toList();
 
-                    // Changes the list items back to Products from their names to use their toString()
-                    // Gets the cost of each item, duplicates have their cost totaled together
-                    for (Product product : currentOrder.getProducts()) {
-                        if (product.getName().equals(productName)){
 
-                            cost = product.getTotal();
-                            cost = cost.multiply(BigDecimal.valueOf(frequency));
-                            item = product;
+            pizzas.stream()
+                    // Groups pizzas by name and toppings and counts duplicates
+                    .collect(Collectors.groupingBy(Product::getName,
+                                    Collectors.groupingBy(product -> ((Pizza) product).getToppings(),
+                                            Collectors.counting())))
+                    .forEach((pizzaName,toppingsMap) -> toppingsMap
+                            .forEach((toppingsList, frequency) -> {
+                        BigDecimal cost = BigDecimal.ZERO;
+                        Product item = null;
+
+                        for (Product product : pizzas) {
+
+                            // Changes the list items back to Products from their names to use their toString()
+                            // Gets the cost of each item, duplicates have their cost totaled together
+                            // I honestly probably don't need this part anymore, but I'm too tired to fix it right now
+                            if (toppingsList.equals(((Pizza) product).getToppings()) && pizzaName.equals(((Pizza) product).getName())) {
+
+                                cost = product.getTotal();
+                                cost = cost.multiply(BigDecimal.valueOf(frequency));
+                                item = product;
+                            }
                         }
-                    }
-                    if (frequency > 1) {
-                        System.out.println(item + ": X" + frequency + " $" + cost);
-                    }
-                    else {
-                        System.out.println(item + " $" + cost);
-                    }
-                    if (item instanceof Pizza){
-                        displayCurrentToppings(((Pizza) item).getToppings());
-                    }
-                });
+                        if (frequency > 1) {
+                            System.out.println(item + ": X" + frequency + " $" + cost);
+                            displayCurrentToppings(toppingsList);
+                        } else {
+                            System.out.println(item + " $" + cost);
+                            displayCurrentToppings(toppingsList);
+                        }
+                    }));
+
+            extras.stream()
+                    .map(Product::getName)
+                    .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
+                    .forEach((productName, frequency) -> {
+                        BigDecimal cost = BigDecimal.ZERO;
+                        Product item = null;
+
+                        // Changes the list items back to Products from their names to use their toString()
+                        // Gets the cost of each item, duplicates have their cost totaled together
+                        for (Product product : extras) {
+                            if (product.getName().equals(productName)) {
+
+                                cost = product.getTotal();
+                                cost = cost.multiply(BigDecimal.valueOf(frequency));
+                                item = product;
+                            }
+                        }
+                        if (frequency > 1) {
+                            System.out.println(item + ": X" + frequency + " $" + cost);
+                        } else {
+                            System.out.println(item + " $" + cost);
+                        }
+                    });
+        }
     }
 
     // Displays the current toppings on a pizza
     // Counts duplicate toppings on an order and prints them as one line
-    public void displayCurrentToppings(List<Topping> toppings){
-        System.out.print("    ");
-        toppings.stream()
-                .map(Topping::getName).collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
-                .forEach((toppingName, frequency) -> {
-                    if (frequency > 1){
-                        System.out.print(toppingName + " X" + frequency + " ");
-                    }
-                    else {
-                        System.out.print(toppingName + " ");
-                    }
-                });
-        System.out.println();
+    public void displayCurrentToppings(List<Topping> toppings) {
+        if (!toppings.isEmpty()) {
+            System.out.print("    ");
+            toppings.stream()
+                    .map(Topping::getName).collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
+                    .forEach((toppingName, frequency) -> {
+                        if (frequency > 1) {
+                            System.out.print(toppingName + " X" + frequency + " ");
+                        } else {
+                            System.out.print(toppingName + " ");
+                        }
+                    });
+            System.out.println();
+        }
     }
 }

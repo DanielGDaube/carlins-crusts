@@ -28,9 +28,4 @@ public abstract class Product implements Purchasable {
     public BigDecimal getTotal() {
         return null;
     }
-
-    /*@Override
-    public String toString() {
-        return name + " $" + getTotal() + "\n";
-    }*/
 }
