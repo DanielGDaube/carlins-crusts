@@ -11,18 +11,13 @@ import com.pluralsight.models.toppings.PremiumTopping;
 import com.pluralsight.models.toppings.Topping;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.*;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
 public class UserInterface {
     private static final Scanner scanner = new Scanner(System.in);
-
-    private static final String DATETIME_PATTERN = "yyyyMMdd-HHmmss";
-
-    private static final DateTimeFormatter DATETIME_FMT = DateTimeFormatter.ofPattern(DATETIME_PATTERN);
 
     // 2 private fields
     private Order currentOrder;
@@ -351,11 +346,7 @@ public class UserInterface {
                         case "yes" ->{
                             ReceiptWriter receiptWriter = new ReceiptWriter(currentOrder);
 
-                            // Uses the current date and time to create the receipt file name
-                            String fileName = LocalDateTime.now().format(DATETIME_FMT);
-                            fileName = fileName + ".txt";
-
-                            receiptWriter.writeReceipt(fileName);
+                            receiptWriter.writeReceipt();
 
                             currentOrder = new Order();
                             condition = false;
@@ -845,15 +836,18 @@ public class UserInterface {
     // Counts duplicate toppings on an order and prints them as one line
     public void displayCurrentToppings(List<Topping> toppings) {
         if (!toppings.isEmpty()) {
+
             System.out.print("    ");
             toppings.stream()
                     .map(Topping::getName).collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
                     .forEach((toppingName, frequency) -> {
+
                         if (frequency > 1) {
-                            System.out.print(toppingName + " X" + frequency + " ");
+                            System.out.print(toppingName + " X" + frequency);
                         } else {
-                            System.out.print(toppingName + " ");
+                            System.out.print(toppingName);
                         }
+                        System.out.print(", ");
                     });
             System.out.println();
         }
