@@ -20,7 +20,7 @@ public class UserInterface {
 
     // 2 private fields
     private Order currentOrder;
-    private MenuLoader menuLoader;
+    private final MenuLoader menuLoader;
 
     // Constructor
     // Initializes menu
@@ -789,7 +789,7 @@ public class UserInterface {
                             // Changes the list items back to Products from their names to use their toString()
                             // Gets the cost of each item, duplicates have their cost totaled together
                             // I honestly probably don't need this part anymore, but I'm too tired to fix it right now
-                            if (toppingsList.equals(((Pizza) product).getToppings()) && pizzaName.equals(((Pizza) product).getName())) {
+                            if (toppingsList.equals(((Pizza) product).getToppings()) && pizzaName.equals(product.getName())) {
 
                                 cost = product.getTotal();
                                 cost = cost.multiply(BigDecimal.valueOf(frequency));
