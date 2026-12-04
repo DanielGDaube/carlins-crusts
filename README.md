@@ -175,7 +175,8 @@ This code displays the items in the current order. Duplicate items are shown in 
 <!-- What you would add or fix next, one bullet each. Unfinished bonuses belong here. -->
 
 - Make the menus look better
-- Display all extra details, if toppings were selected as extra etc.
+- Logo
+- Display all extra details, if toppings were selected as extra, stuffed crust on signatures, etc.
 - All toppings have a choice of regular amount, extra, or lite
 - When adding toppings, they can be added to just one half of the pizza either left or right
 - Special combo meals that are a cheaper price than the actual cost of the items in the combo
