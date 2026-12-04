@@ -44,4 +44,15 @@ public abstract class PremiumTopping extends Topping {
 
         return total;
     }
+
+    @Override
+    public String toString() {
+        StringBuilder toppingName = new StringBuilder();
+
+        if (isExtra()){
+            toppingName.append("Extra ");
+        }
+        super.setName(toppingName.append(getName()).toString());
+        return getName();
+    }
 }

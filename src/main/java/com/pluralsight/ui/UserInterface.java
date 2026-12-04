@@ -49,7 +49,7 @@ public class UserInterface {
 
         while (condition){
             try {
-                System.out.println("Welcome To Carlin's Crusts\n");
+                System.out.println("\n---Welcome To Carlin's Crusts---\n");
                 System.out.println("1) New Order\n0) Exit");
 
                 switch (scanner.nextLine().trim()) {
@@ -78,6 +78,7 @@ public class UserInterface {
             try {
                 displayCurrentOrder();
 
+                System.out.println("\n----What Would You Like----");
                 System.out.println("1) Add Pizza\n2) Add Drink");
                 System.out.println("3) Add Garlic Knots $1.50\n4) Checkout");
                 System.out.println("5) Edit Item\n0) Cancel Order");
@@ -118,6 +119,8 @@ public class UserInterface {
         int size;
 
         while (condition) {
+            System.out.println("\n---Pizzas---");
+
             List<Topping> toppings = new ArrayList<>();
             try {
                 System.out.println("1) Build Your Own 2) Signature Pizzas");
@@ -138,7 +141,7 @@ public class UserInterface {
                     }
                 }
 
-                System.out.println("Select your crust:");
+                System.out.println("\nSelect your crust:");
                 System.out.println("1) Thin 2) Regular 3) Thick 4) Cauliflower");
                 System.out.println("0) Cancel");
 
@@ -156,7 +159,7 @@ public class UserInterface {
                     }
                 }
 
-                System.out.println("Pizza size:");
+                System.out.println("\nPizza size:");
                 System.out.println("1) 8\" $8.50 2) 12\" $12.00 3) 16\" $16.50");
                 System.out.println("0) Cancel");
 
@@ -173,7 +176,7 @@ public class UserInterface {
                     }
                 }
 
-                System.out.println("Any Toppings?");
+                System.out.println("\nAny Toppings?");
                 System.out.println("1) Yes 2) No");
                 System.out.println("0) Cancel");
 
@@ -189,14 +192,17 @@ public class UserInterface {
                     }
                 }
 
-                System.out.println("Would you like stuffed crust?");
+                System.out.println("\nWould you like stuffed crust?");
                 System.out.println("1) Yes 2) No");
                 System.out.println("0) Cancel");
                 boolean stuffedCrust = false;
 
                 switch (scanner.nextLine().trim()){
-                    case "1" -> stuffedCrust = true;
-                    case "2" ->{}
+                    case "1" -> {
+                        stuffedCrust = true;
+                        System.out.println("\nCrust is stuffed");
+                    }
+                    case "2" -> System.out.println("\nCrust is not stuffed");
                     case "0" -> {
                         return;
                     }
@@ -222,6 +228,7 @@ public class UserInterface {
                 }
 
                 currentOrder.addProduct(pizza);
+                System.out.println("\n" + pizza + " has been added");
                 condition = false;
             } catch (Exception e) {
                 System.err.println("Something Went Wrong!");
@@ -240,7 +247,7 @@ public class UserInterface {
                     break;
                 }
 
-                System.out.println("Would you like to edit?");
+                System.out.println("\nWould you like to edit?");
                 System.out.println("1) Edit 2) Continue");
 
                 switch (scanner.nextLine().trim()) {
@@ -253,7 +260,7 @@ public class UserInterface {
                 }
 
                 currentOrder.getProducts().add(pizza);
-                System.out.println(pizza + " has been added");
+                System.out.println("\n" + pizza + " has been added");
                 break;
             } catch (Exception e) {
                 System.err.println("Something Went Wrong!");
@@ -268,6 +275,7 @@ public class UserInterface {
         String name;
 
         while (true) {
+            System.out.println("\n----Drinks----");
             System.out.println("What size?");
             System.out.println("1) Small $2.00 2) Medium $2.50 3) Large $3.00");
             System.out.println("0) Cancel");
@@ -294,7 +302,7 @@ public class UserInterface {
                 }
             }
 
-            System.out.println("What drink?");
+            System.out.println("\nWhat drink?");
             System.out.println("1) Cola 2) Lemonade 3) Iced Tea");
             System.out.println("0) Cancel");
 
@@ -312,7 +320,7 @@ public class UserInterface {
             }
 
             currentOrder.addProduct(new Drink(name, size));
-            System.out.println("You have added a drink");
+            System.out.println("\nYou have added a drink");
             break;
         }
     }
@@ -326,12 +334,12 @@ public class UserInterface {
 
             while (condition) {
                 try {
-                    System.out.println("----Current Order----");
                     displayCurrentOrder();
 
-                    System.out.println("Your total is $" + currentOrder.getTotal());
+                    System.out.println("Your total is: $" + currentOrder.getTotal());
+                    System.out.println("---------------------");
 
-                    System.out.println("Would you like to proceed with checkout?");
+                    System.out.println("\nWould you like to proceed with checkout?");
                     System.out.println("Yes) checkout  No) return to menu");
 
                     switch (scanner.nextLine().toLowerCase().trim()){
@@ -379,6 +387,7 @@ public class UserInterface {
                     boolean condition = true;
 
                     while (condition) {
+                        displayEditHeader();
                         System.out.println("What would you like to do?");
                         System.out.println("1) Remove Item");
                         if (!(editProduct instanceof GarlicKnots)) { // Does not display edit option for garlic knots as they cannot be edited
@@ -389,6 +398,7 @@ public class UserInterface {
                         switch (scanner.nextLine().trim()) {
                             case "1" -> { // Removes the product
                                 currentOrder.removeProduct(editProduct);
+                                System.out.println(editProduct + " has been removed");
                                 condition = false;
                             }
                             case "2" -> { // Displays related edit screen for the selected product, reads as invalid input for garlic knots
@@ -422,20 +432,65 @@ public class UserInterface {
         boolean condition = true;
 
         while (condition) {
+            displayEditHeader();
             System.out.println("1) Change Size\n2) Change Drink\n0) Go Back");
 
             switch (scanner.nextLine().trim()) {
                 case "1" -> {
+                    int size = 0;
+                    String sizeName = "";
+
+                    displayEditHeader();
                     System.out.println("What size would you like?");
                     System.out.println("1) Small\n2) Medium\n3) Large");
+                    System.out.println("0) Cancel");
 
 
-                    ((Drink) editProduct).setSize(scanner.nextInt());
-                    scanner.nextLine();
+                    switch (scanner.nextLine().trim()) {
+                        case "1" -> {
+                            size = 1;
+                            sizeName = "Small";
+                        }
+                        case "2" -> {
+                            size = 2;
+                            sizeName = "Medium";
+                        }
+                        case "3" -> {
+                            size = 3;
+                            sizeName = "Large";
+                        }
+                        case "0" -> {}
+                        default -> System.err.println("Invalid Input!");
+                    }
+                    ((Drink) editProduct).setSize(size);
+                    System.out.println("Size has been changed to " + sizeName);
                 }
                 case "2" -> {
-                    System.out.println("What drink would you like?");
-                    editProduct.setName(scanner.nextLine());
+                    String name = "";
+
+                    displayEditHeader();
+                    System.out.println("What drink do you want?");
+                    System.out.println("1) Cola 2) Lemonade 3) Iced Tea");
+                    System.out.println("0) Cancel");
+
+                    switch (scanner.nextLine().trim()) {
+                        case "1" -> name = "Cola";
+                        case "2" -> name = "Lemonade";
+                        case "3" -> name = "Iced Tea";
+                        case "0" -> {}
+                        default -> System.err.println("Invalid Input!");
+                    }
+                    System.out.println("Drink has been changed to " + name);
+
+                    // Ensures the size is displayed when display the order
+                    switch (((Drink) editProduct).getSize()){
+                        case 1 -> name = "Small " + name;
+                        case 2 -> name = "Medium " + name;
+                        case 3 -> name = "Large " + name;
+                    }
+
+                    editProduct.setName(name);
+
                 }
                 case "0" -> condition = false;
                 default -> System.err.println("Invalid input");
@@ -450,10 +505,12 @@ public class UserInterface {
         int size = 0;
 
         while (condition) {
+            displayEditHeader();
             System.out.println("1) Change Crust\n2) Change Size\n3) Change Stuffed Crust\n4) Edit Toppings\n0) Go Back");
 
             switch (scanner.nextLine().trim()) {
                 case "1" -> {
+                    displayEditHeader();
                     System.out.println("What Crust?");
                     System.out.println("1) Thin 2) Regular 3) Thick 4) Cauliflower");
 
@@ -465,8 +522,11 @@ public class UserInterface {
                     }
 
                     ((Pizza) editProduct).setCrust(crust);
+
+                    System.out.println("Crust changed to " + crust);
                 }
                 case "2" -> {
+                    displayEditHeader();
                     System.out.println("What Size?");
                     System.out.println("1) 8\" $8.50 2) 12\" $12.00 3) 16\" $16.50");
 
@@ -477,8 +537,14 @@ public class UserInterface {
                     }
 
                     ((Pizza) editProduct).setSize(size);
+
+                    System.out.println("Size changed to " + size + "\"");
                 }
-                case "3" -> ((Pizza) editProduct).setStuffedCrust(!((Pizza) editProduct).isStuffedCrust());
+                case "3" -> {
+                    ((Pizza) editProduct).setStuffedCrust(!((Pizza) editProduct).isStuffedCrust());
+
+                    System.out.println("Stuffed crust selection has been changed");
+                }
                 case "4" -> displayToppingScreen(((Pizza) editProduct).getSize(), ((Pizza) editProduct).getToppings());
                 case "0" -> condition = false;
                 default -> System.err.println("Invalid input");
@@ -499,6 +565,7 @@ public class UserInterface {
                     displayCurrentToppings(toppings);
                 }
 
+                System.out.println("\n----Toppings----");
                 System.out.println("1) Regular Toppings\n2) Premium Toppings\n3) Sauces\n4) Edit Toppings\n0) Go Back");
 
                 switch (scanner.nextLine().trim()){
@@ -594,6 +661,7 @@ public class UserInterface {
                     break;
                 }
 
+                displayEditHeader();
                     System.out.println("What would you like to do?");
                     System.out.println("1) Remove Topping");
                     if (editTopping instanceof PremiumTopping) { // Only premium toppings can be edited
@@ -610,6 +678,13 @@ public class UserInterface {
                         case "2" -> { // Changes the extra boolean on premium topping
                             if (editTopping instanceof PremiumTopping) {
                                 ((PremiumTopping) editTopping).setExtra((!((PremiumTopping) editTopping).isExtra()));
+
+                                if (((PremiumTopping) editTopping).isExtra()){
+                                    System.out.println(editTopping.getName() + " changed to Extra " + editTopping.getName());
+                                }
+                                else {
+                                    System.out.println("Extra " + editTopping.getName() + " changed to " + editTopping.getName());
+                                }
                             }
                         }
                         case "0" -> condition = false;
@@ -629,16 +704,16 @@ public class UserInterface {
         if (!list.isEmpty()) {
             while (true) {
                 switch (menuType){ // Prints the matching header for the list being displayed
-                    case "itemEdit" -> System.out.println("Select an item to edit");
-                    case "toppingEdit" -> System.out.println("Select a topping to edit");
-                    case "regularToppings" -> System.out.println("----Regular Toppings----");
+                    case "itemEdit" -> System.out.println("\nSelect an item to edit");
+                    case "toppingEdit" -> System.out.println("\nSelect a topping to edit");
+                    case "regularToppings" -> System.out.println("\n----Regular Toppings----");
                     case "premiumToppings" ->{
-                        System.out.println("----Premium Toppings----");
+                        System.out.println("\n----Premium Toppings----");
                         System.out.println("$" + menuLoader.getMeat().getTotal(pizzaSize) + " each for meats and $"
                                 + menuLoader.getCheese().getTotal(pizzaSize) + " each for cheese");
                     }
-                    case "sauces" -> System.out.println("----Sauces----");
-                    case "signaturePizzas" -> System.out.println("----Signature Pizzas----");
+                    case "sauces" -> System.out.println("\n----Sauces----");
+                    case "signaturePizzas" -> System.out.println("\n----Signature Pizzas----");
 
                 }
 
@@ -677,6 +752,8 @@ public class UserInterface {
     // Duplicate items are printed on one line with combined cost total
     public void displayCurrentOrder(){
         if (!currentOrder.getProducts().isEmpty()) {
+            System.out.println("\n----Current Order----");
+
             // Separates pizzas and other items into 2 separate lists
             List<Product> pizzas = currentOrder.getProducts().stream()
                     .filter(product -> product instanceof Pizza).toList();
@@ -757,5 +834,10 @@ public class UserInterface {
                     });
             System.out.println();
         }
+    }
+
+    // Small method to display common header throughout edit screens
+    public void displayEditHeader(){
+        System.out.println("\n----Edit----");
     }
 }
