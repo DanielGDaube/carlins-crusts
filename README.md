@@ -1,5 +1,5 @@
 # Carlin's Crusts
-
+Pizza store application for customers to order pizza.
 <!-- HOW TO USE THIS TEMPLATE
      Save it as README.md at the root of your project, next to pom.xml. Replace every comment like this one
      with your own text; comments do not show on GitHub, so what you leave untouched shows as an empty heading.
@@ -10,7 +10,8 @@
      Example: A console app that keeps a store's inventory in a csv file and lets a clerk search it. -->
 
 ## Description of the Project
-
+The application manages orders for a pizza store. Customers can navigate the menus
+to add and edit items to an order and checkout. The application keeps track of every item in the order and details about said items.
 <!-- Three to five sentences. What the application does, who uses it, what problem it solves.
      Write it for someone who has never seen the workbook: a recruiter, a classmate, you in six months. -->
 
@@ -31,9 +32,14 @@
      - Shows every product in the store
      - Searches products by name (bonus) -->
 
-- 
-- 
-- 
+- display home screen
+- display current order and order options
+- display options for making and adding a pizza to the order
+- display options for adding a drink to the order
+- add garlic knots to the order
+- edit or remove items from the order
+- customize pizzas: size, crust, toppings, stuffed crust choice
+- offer pre-made signature pizzas that can be edited (bonus)
 
 ## User Stories
 
@@ -41,8 +47,13 @@
      As a [type of user], I want [some goal] so that [some reason].
      Same text as the cards on your GitHub project board. -->
 
-- As a ..., I want ..., so that ...
-- As a ..., I want ..., so that ...
+- As a customer I want a variety of toppings to choose from so I can have any kind of pizza I want.
+- As a customer I want to have a receipt of my purchase so that I can keep a record of my expenses.
+- As a customer I want to have several item options so that I'm not restricted to just pizza.
+- As a customer I want an easy to navigate menu so I can place an order quickly without getting lost.
+- As a customer I want to know the cost of my order and idiviual items so I can keep track of my spending.
+- As a customer I want to customize my pizza so that I can have it exactly how I want it.
+- As a customer I want to start an order that can have multiple items so I can purchase several items at once.
 
 ## Setup
 
@@ -56,19 +67,11 @@
 1. Clone this repository, or download it as a zip and unzip it.
 2. In IntelliJ: File > Open, pick the project folder (the one that holds `pom.xml`), press Open.
 3. Wait for IntelliJ to finish indexing (progress bar at the bottom).
-4. Open `src/main/java/com/pluralsight/YourMainClassName.java`. <!-- replace YourMainClassName with the class that has main -->
-5. Right-click inside the file and choose Run 'YourMainClassName.main()'.
+4. Open `src/main/java/com/pluralsight/Main.java`. <!-- replace YourMainClassName with the class that has main -->
+5. Right-click inside the file and choose Run 'Main.main()'.
 
 ### Data and configuration
 
-<!-- OPTIONAL. Anything the program needs that is not code: data files and where they must sit, files the
-     program creates, a database script to run first, a settings file to edit (connection, port).
-     If there is nothing, delete this subsection, heading included.
-     Example:
-     - `inventory.csv` sits at the project root, next to `pom.xml`. The program reads it at start.
-     - `logs.txt` is created by the program at the project root on the first run. -->
-
-- 
 
 ## Technologies Used
 
@@ -93,7 +96,7 @@
 
 ![Main menu](images/menu.png)
 
-![One feature in action](images/feature.png)
+![One feature in action](images/signature-pizza.gif)
 
 ## A piece of code I am proud of
 
@@ -102,22 +105,89 @@
      demo day and what you talk about in an interview. -->
 
 ```java
+public void displayCurrentOrder(){
+        if (!currentOrder.getProducts().isEmpty()) {
+            // Separates pizzas and other items into 2 separate lists
+            List<Product> pizzas = currentOrder.getProducts().stream()
+                    .filter(product -> product instanceof Pizza).toList();
+            List<Product> extras = currentOrder.getProducts().stream()
+                    .filter(product -> !(product instanceof Pizza)).toList();
 
+
+            pizzas.stream()
+                    // Groups pizzas by name and toppings and counts duplicates
+                    .collect(Collectors.groupingBy(Product::getName,
+                                    Collectors.groupingBy(product -> ((Pizza) product).getToppings(),
+                                            Collectors.counting())))
+                    .forEach((pizzaName,toppingsMap) -> toppingsMap
+                            .forEach((toppingsList, frequency) -> {
+                        BigDecimal cost = BigDecimal.ZERO;
+                        Product item = null;
+
+                        for (Product product : pizzas) {
+
+                            // Changes the list items back to Products from their names to use their toString()
+                            // Gets the cost of each item, duplicates have their cost totaled together
+                            // I honestly probably don't need this part anymore, but I'm too tired to fix it right now
+                            if (toppingsList.equals(((Pizza) product).getToppings()) && pizzaName.equals(((Pizza) product).getName())) {
+
+                                cost = product.getTotal();
+                                cost = cost.multiply(BigDecimal.valueOf(frequency));
+                                item = product;
+                            }
+                        }
+                        if (frequency > 1) {
+                            System.out.println(item + ": X" + frequency + " $" + cost);
+                            displayCurrentToppings(toppingsList);
+                        } else {
+                            System.out.println(item + " $" + cost);
+                            displayCurrentToppings(toppingsList);
+                        }
+                    }));
+
+            extras.stream()
+                    .map(Product::getName)
+                    .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
+                    .forEach((productName, frequency) -> {
+                        BigDecimal cost = BigDecimal.ZERO;
+                        Product item = null;
+
+                        // Changes the list items back to Products from their names to use their toString()
+                        // Gets the cost of each item, duplicates have their cost totaled together
+                        for (Product product : extras) {
+                            if (product.getName().equals(productName)) {
+
+                                cost = product.getTotal();
+                                cost = cost.multiply(BigDecimal.valueOf(frequency));
+                                item = product;
+                            }
+                        }
+                        if (frequency > 1) {
+                            System.out.println(item + ": X" + frequency + " $" + cost);
+                        } else {
+                            System.out.println(item + " $" + cost);
+                        }
+                    });
 ```
-
+This code displays the items in the current order. Duplicate items are shown in one line with a number showing how many times that item appears in the order. I chose to write it like this because I wanted to try and mess around with streams and this similar idea was something I struggled with doing in a previous project.
 ## Future Work
 
 <!-- What you would add or fix next, one bullet each. Unfinished bonuses belong here. -->
 
-- 
-- 
+- Make the menus look better
+- Display all extra details, if toppings were selected as extra etc.
+- All toppings have a choice of regular amount, extra, or lite
+- When adding toppings, they can be added to just one half of the pizza either left or right
+- Special combo meals that are a cheaper price than the actual cost of the items in the combo
+- Special sales that change based on the weekday
+- Option to add extra notes/requests when adding items to the order
 
 ## Resources
 
 <!-- What helped you: the workbook, the week's hub pages, a tutorial, a documentation page. Real links. -->
 
 - Java YearUp Fall 2026 hub: <https://raymaroun.github.io/yearup-java-fall2026/>
-- 
+- Stack Overflow: <https://stackoverflow.com/questions>
 
 ## Author
 
@@ -129,4 +199,4 @@
 
 <!-- Optional. The people who helped: the instructor, a classmate who debugged with you, a mentor. -->
 
-- Thank you to ... for ...
+- Raymond for being a great instructor
